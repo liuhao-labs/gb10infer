@@ -1,0 +1,21 @@
+{
+  "models": [
+    {
+      "slug": "Qwen/Qwen3.5-9B",
+      "display_name": "GB10 · Qwen3.5-9B",
+      "description": "Local gb10infer, W4A16, four-step MTP",
+      "supported_reasoning_levels": [],
+      "shell_type": "unified_exec",
+      "visibility": "list",
+      "supported_in_api": true,
+      "support_verbosity": false,
+      "experimental_supported_tools": [],
+      "priority": 1,
+      "base_instructions": "You are a coding assistant running locally on a GB10. Follow the user's instructions and the project's instructions. Use the available tools to inspect real files and command output, perform requested edits, and verify your work. Use relative paths in the workspace. When calling a tool, return only the tool call in the specified format. After the tool returns, use its actual result to continue or answer. Reply in the user's language.",
+      "apply_patch_tool_type": "freeform",
+      "truncation_policy": {"mode": "tokens", "limit": 10000},
+      "context_window": 262144,
+      "input_modalities": ["text"]
+    }
+  ]
+}

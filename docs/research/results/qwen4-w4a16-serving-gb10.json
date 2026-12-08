@@ -1,0 +1,276 @@
+{
+  "metadata": {
+    "date": "2026-12-07",
+    "base_commit": "d8fa2c4",
+    "model": "Tech2wild/Qwen4-35B-A3B-W4A16-FP8PLE",
+    "revision": "ee8dacf40c7a45f43a4ede1843499e99cbfb09b1",
+    "engines": [
+      "single",
+      "expert_parallel",
+      "two_replicas"
+    ],
+    "hosts": [
+      "gb10-node0",
+      "gb10-node2"
+    ],
+    "gpu_per_host": "1 x NVIDIA GB10",
+    "driver": "580.159.03",
+    "image_id": "sha256:12b01639d90c8fa94bee6a0056ffa403a81d5590fcf97a96b465eb6c99711a6b",
+    "packages": {
+      "torch": "2.13.0a0+9186a08b2c.nv26.7.59513937",
+      "triton": "3.6.0+git5d72932fc5.nv26.3",
+      "flashinfer-python": "0.6.14+d0510b70.nv26.7.cu.59527636",
+      "vllm": "0.24.0+092c4842.nv26.7.59534043"
+    },
+    "image": "local/vllm-qwen35:26.07-xgrammar-0.2.4",
+    "nccl": "2.30.7+cuda13.3",
+    "expert_network": {
+      "link": "one 200 Gbit/s RoCE link",
+      "rank0_hca": "rocep1s0f1:1",
+      "rank1_hca": "rocep1s0f0:1",
+      "independent_http": "local client, SSH port forward to the second loopback"
+    },
+    "server_args": [
+      "-m",
+      "gb10infer",
+      "serve",
+      "--model",
+      "/weights/ee8dacf40c7a45f43a4ede1843499e99cbfb09b1",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "18240",
+      "--cache-pages",
+      "2978",
+      "--max-model-len",
+      "47648",
+      "--max-seqs",
+      "8",
+      "--chunk-size",
+      "256",
+      "--token-budget",
+      "512",
+      "--mtp-depth",
+      "4",
+      "--mtp-w4a16"
+    ],
+    "tokenizer": "frozen Qwen4 prompt token IDs",
+    "prompt_manifest": "benchmarks/engine/workloads/sharegpt_1000.json; first eight",
+    "temperature": 0,
+    "ignore_eos": true,
+    "output_tokens": 256,
+    "workload_sha256": "097efbde010472f7926aa17a4cb004d74e627f6e1d2e167aeee2b689bc5b9058",
+    "warmup": "One full wave per concurrency after loading single/EP, two discarded replica waves per concurrency (both assignments).",
+    "timed_interval": "client wall from submitting the eight requests to all eight completed SSE streams; includes prefill and send/receive",
+    "throughput_estimator": "sum(completion tokens) / sum(wave wall seconds); both single process loads pooled",
+    "ttft_estimator": "median time to first SSE event with at least one token ID, pooled across individual measured requests",
+    "memory_note": "nvidia-smi per-process used_gpu_memory after replay, sampled once, unified system memory, excludes uncharged file pages and other processes"
+  },
+  "prompts": [
+    [
+      "sharegpt/VqY6nTB_0",
+      39
+    ],
+    [
+      "sharegpt/RZIDcBY_0",
+      52
+    ],
+    [
+      "sharegpt/i0nDinx_0",
+      33
+    ],
+    [
+      "sharegpt/dnAApGX_0",
+      38
+    ],
+    [
+      "sharegpt/7at1ool_0",
+      390
+    ],
+    [
+      "sharegpt/YiKuJHN_0",
+      103
+    ],
+    [
+      "sharegpt/3nREEKO_0",
+      414
+    ],
+    [
+      "sharegpt/A9EFO84_0",
+      55
+    ]
+  ],
+  "layouts": {
+    "single": {
+      "c1": {
+        "waves": 4,
+        "requests": 32,
+        "output_tokens": 8192,
+        "wall_s": 133.9074525067117,
+        "output_tps": 61.17658014283709,
+        "wave_tps": [
+          60.907131400585165,
+          61.056805278218434,
+          61.52044517464818,
+          61.22532652640745
+        ],
+        "median_ttft_ms": 77.27296999655664,
+        "accepted_drafts": 4724,
+        "verified_drafts": 13560,
+        "draft_acceptance": 0.34837758112094397,
+        "target_steps_sum": 3476,
+        "change_vs_single_pct": 0.0
+      },
+      "c8": {
+        "waves": 8,
+        "requests": 64,
+        "output_tokens": 16384,
+        "wall_s": 83.56629550200887,
+        "output_tps": 196.059905510663,
+        "wave_tps": [
+          202.5915596764746,
+          200.36202208618627,
+          180.02931359189483,
+          200.49750878294728,
+          199.25180331049057,
+          207.10055939273408,
+          204.14429863948573,
+          178.93049288529787
+        ],
+        "median_ttft_ms": 278.9606194710359,
+        "accepted_drafts": 9384,
+        "verified_drafts": 27454,
+        "draft_acceptance": 0.34180811539302103,
+        "target_steps_sum": 994,
+        "change_vs_single_pct": 0.0
+      }
+    },
+    "expert_parallel": {
+      "c1": {
+        "waves": 2,
+        "requests": 16,
+        "output_tokens": 4096,
+        "wall_s": 69.30799813312478,
+        "output_tps": 59.098518357614694,
+        "wave_tps": [
+          59.07532002982723,
+          59.121734912093984
+        ],
+        "median_ttft_ms": 73.71766702271998,
+        "accepted_drafts": 2360,
+        "verified_drafts": 6814,
+        "draft_acceptance": 0.3463457587320223,
+        "target_steps_sum": 1740,
+        "change_vs_single_pct": -3.3968256812827224
+      },
+      "c8": {
+        "waves": 4,
+        "requests": 32,
+        "output_tokens": 8192,
+        "wall_s": 37.31422527669929,
+        "output_tps": 219.54093751788167,
+        "wave_tps": [
+          219.99802372753018,
+          225.55091128496218,
+          217.3561998532227,
+          215.51680357501124
+        ],
+        "median_ttft_ms": 260.4974213754758,
+        "accepted_drafts": 4689,
+        "verified_drafts": 13722,
+        "draft_acceptance": 0.3417140358548317,
+        "target_steps_sum": 508,
+        "change_vs_single_pct": 11.976457882125025
+      }
+    },
+    "two_replicas": {
+      "c1": {
+        "waves": 2,
+        "requests": 16,
+        "output_tokens": 4096,
+        "wall_s": 66.65891938633285,
+        "output_tps": 61.44714072337343,
+        "wave_tps": [
+          61.461770034614155,
+          61.43251837469881
+        ],
+        "median_ttft_ms": 79.58862348459661,
+        "accepted_drafts": 2362,
+        "verified_drafts": 6780,
+        "draft_acceptance": 0.34837758112094397,
+        "target_steps_sum": 1738,
+        "change_vs_single_pct": 0.4422616954145253
+      },
+      "c8": {
+        "waves": 4,
+        "requests": 32,
+        "output_tokens": 8192,
+        "wall_s": 31.29146783845499,
+        "output_tps": 261.7966035435581,
+        "wave_tps": [
+          251.92245729216472,
+          249.94085545680113,
+          262.5863154756612,
+          285.68624672814127
+        ],
+        "median_ttft_ms": 254.46190254297107,
+        "accepted_drafts": 4765,
+        "verified_drafts": 13464,
+        "draft_acceptance": 0.35390671420083186,
+        "target_steps_sum": 938,
+        "change_vs_single_pct": 33.52888386928245
+      }
+    }
+  },
+  "quality": {
+    "single_vs_prior_single_exact": 8,
+    "ep_vs_single_c1_matching_whole_requests": 0,
+    "replicas_vs_single_c1_matching_whole_requests": 8,
+    "ep_vs_single_c1_common_prefix_by_prompt": {
+      "sharegpt/VqY6nTB_0": 7,
+      "sharegpt/RZIDcBY_0": 34,
+      "sharegpt/i0nDinx_0": 1,
+      "sharegpt/dnAApGX_0": 96,
+      "sharegpt/7at1ool_0": 3,
+      "sharegpt/YiKuJHN_0": 33,
+      "sharegpt/3nREEKO_0": 18,
+      "sharegpt/A9EFO84_0": 31
+    },
+    "long_input_tokens": 4111,
+    "long_output_equal": true,
+    "single": {
+      "long_ttft_ms": 5166.508385213092,
+      "partial_chunks": 16,
+      "cancelled": true,
+      "reused_slot_matches_own_baseline": true,
+      "math_final_number_correct": 8,
+      "math_questions": 8
+    },
+    "ep": {
+      "long_ttft_ms": 4699.308535084128,
+      "partial_chunks": 16,
+      "cancelled": true,
+      "reused_slot_matches_own_baseline": true,
+      "math_final_number_correct": 8,
+      "math_questions": 8
+    },
+    "fixed_prefixes": {
+      "positions": 128,
+      "equal_next_token": 124,
+      "single_vs_incremental": 122,
+      "ep_vs_incremental": 123
+    }
+  },
+  "second_host_neighbors": [
+    {
+      "source": "remote-neighbors.jsonl",
+      "samples": 747,
+      "timed_waves_covered": 10
+    },
+    {
+      "source": "replica-neighbors.jsonl",
+      "samples": 591,
+      "timed_waves_covered": 2
+    }
+  ]
+}

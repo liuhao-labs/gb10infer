@@ -1,0 +1,57 @@
+--- a/vllm/model_executor/models/qwen3_5_mtp.py
++++ b/vllm/model_executor/models/qwen3_5_mtp.py
+@@ -2,6 +2,7 @@
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ """Inference-only Qwen3_5 MTP model."""
+ 
++import os
+ import typing
+ from collections.abc import Callable, Iterable
+ 
+@@ -68,6 +69,22 @@
+ 
+         self.config = config
+ 
++        library = os.environ.get("GB10_MTP_LIBRARY")
++        self.use_gb10_mtp_norm = bool(
++            library
++            and config.hidden_size == 4096
++            and config.num_attention_heads == 16
++            and config.num_key_value_heads == 4
++            and config.rms_norm_eps == 1e-6
++            and model_config.dtype == torch.bfloat16
++            and quant_config is None
++            and torch.cuda.is_available()
++            and torch.cuda.get_device_capability() == (12, 1)
++        )
++        if self.use_gb10_mtp_norm:
++            torch.ops.load_library(library)
++            logger.info("Using GB10 fused MTP input normalization")
++
+         self.vocab_size = config.vocab_size
+ 
+         self.mtp_start_layer_idx = config.num_hidden_layers
+@@ -154,9 +171,20 @@
+             if inputs_embeds is None:
+                 inputs_embeds = self.embed_input_ids(input_ids)
+             assert hidden_states.shape[-1] == inputs_embeds.shape[-1]
+-            inputs_embeds = self.pre_fc_norm_embedding(inputs_embeds)
+-            hidden_states = self.pre_fc_norm_hidden(hidden_states)
+-            hidden_states = torch.cat([inputs_embeds, hidden_states], dim=-1)
++            if (
++                self.use_gb10_mtp_norm
++                and inputs_embeds.dtype == hidden_states.dtype == torch.bfloat16
++                and self.pre_fc_norm_embedding.weight.dtype == torch.bfloat16
++                and self.pre_fc_norm_hidden.weight.dtype == torch.bfloat16
++            ):
++                hidden_states = torch.ops.gb10infer.mtp_norm_concat(
++                    inputs_embeds, hidden_states,
++                    self.pre_fc_norm_embedding.weight, self.pre_fc_norm_hidden.weight,
++                )
++            else:
++                inputs_embeds = self.pre_fc_norm_embedding(inputs_embeds)
++                hidden_states = self.pre_fc_norm_hidden(hidden_states)
++                hidden_states = torch.cat([inputs_embeds, hidden_states], dim=-1)
+             hidden_states = self.fc(hidden_states)
+             residual = None
+         else:

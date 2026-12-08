@@ -1,0 +1,220 @@
+{
+  "model": "Qwen/Qwen3.5-35B-A3B-GPTQ-Int4",
+  "revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "implementation": "7a4f18b0f499d5075893022970fddd1f244f9115",
+  "date": "2026-12-04",
+  "image": "local/vllm-qwen35:26.07-xgrammar-0.2.4",
+  "image_id": "sha256:12b01639d90c8fa94bee6a0056ffa403a81d5590fcf97a96b465eb6c99711a6b",
+  "vllm_build": "0.24.0+092c4842.nv26.7.59534043",
+  "workload": {
+    "requests": 8,
+    "total_input_tokens": 1036,
+    "output_each": 256,
+    "max_model_len": 8192,
+    "slots": 8,
+    "chunk_size": 256,
+    "token_budget": 512
+  },
+  "method": "nvidia-smi compute process memory filtered by Docker cgroup, sampled about every half second. Reported C1/C8 maxima cover measured HTTP requests.",
+  "native_mtp4": {
+    "weights_bytes": {
+      "embedding_heads_norms_and_mtp_input": 2051031040,
+      "target_attention_norms": 2568714880,
+      "target_router_shared": 293765120,
+      "target_routed_including_scales": 16609443840,
+      "mtp_attention_norms": 54535168,
+      "mtp_router_shared": 7344128,
+      "mtp_routed_including_scales": 1610612736
+    },
+    "weights_total_GiB": 21.60244333744049,
+    "target_routed_weights_and_scales_GiB": 15.46875,
+    "kv_pool_bytes": 1073414144,
+    "gdn_state_and_trace_bytes": 633384960,
+    "after_load_allocator": {
+      "allocated_GiB": 23.328227996826172,
+      "reserved_GiB": 23.388671875,
+      "peak_allocated_GiB": 23.32920503616333,
+      "peak_reserved_GiB": 23.388671875
+    },
+    "load_process_memory": {
+      "samples": 170,
+      "minimum_MiB": 1974,
+      "maximum_MiB": 24144
+    },
+    "date": "2026-12-04",
+    "warm_c1": {
+      "process_sampled_peak_GiB": 23.939453125,
+      "process_memory": {
+        "samples": 20,
+        "minimum_MiB": 24144,
+        "maximum_MiB": 24514
+      },
+      "allocator": {
+        "allocated_GiB": 23.391014575958252,
+        "reserved_GiB": 23.560546875,
+        "peak_allocated_GiB": 23.41371440887451,
+        "peak_reserved_GiB": 23.599609375
+      }
+    },
+    "c1": {
+      "process_sampled_peak_GiB": 24.01171875,
+      "process_memory": {
+        "samples": 46,
+        "minimum_MiB": 24472,
+        "maximum_MiB": 24588
+      },
+      "allocator": {
+        "allocated_GiB": 23.391191959381104,
+        "reserved_GiB": 23.66015625,
+        "peak_allocated_GiB": 23.413933753967285,
+        "peak_reserved_GiB": 23.66015625
+      }
+    },
+    "warm_c8": {
+      "process_sampled_peak_GiB": 24.02734375,
+      "process_memory": {
+        "samples": 4,
+        "minimum_MiB": 24604,
+        "maximum_MiB": 24604
+      },
+      "allocator": {
+        "allocated_GiB": 23.391191959381104,
+        "reserved_GiB": 23.67578125,
+        "peak_allocated_GiB": 23.44451093673706,
+        "peak_reserved_GiB": 23.67578125
+      }
+    },
+    "c8": {
+      "process_sampled_peak_GiB": 24.02734375,
+      "process_memory": {
+        "samples": 16,
+        "minimum_MiB": 24604,
+        "maximum_MiB": 24604
+      },
+      "allocator": {
+        "allocated_GiB": 23.391191959381104,
+        "reserved_GiB": 23.67578125,
+        "peak_allocated_GiB": 23.44261884689331,
+        "peak_reserved_GiB": 23.67578125
+      }
+    }
+  },
+  "vllm_plain": {
+    "model_load_log_GiB": 20.21,
+    "graph_capture_reported_delta_GiB": 0.2,
+    "kv_pool_bytes": 5368709120,
+    "rounds": [
+      {
+        "concurrency": 1,
+        "output_tokens": 2048,
+        "wall_s": 53.766518973046914,
+        "process_memory": {
+          "samples": 106,
+          "minimum_MiB": 26668,
+          "maximum_MiB": 26672
+        }
+      },
+      {
+        "concurrency": 8,
+        "output_tokens": 2048,
+        "wall_s": 10.432947398046963,
+        "process_memory": {
+          "samples": 20,
+          "minimum_MiB": 26672,
+          "maximum_MiB": 26672
+        }
+      },
+      {
+        "concurrency": 8,
+        "output_tokens": 2048,
+        "wall_s": 10.45494977303315,
+        "process_memory": {
+          "samples": 20,
+          "minimum_MiB": 26672,
+          "maximum_MiB": 26672
+        }
+      },
+      {
+        "concurrency": 1,
+        "output_tokens": 2048,
+        "wall_s": 53.80490285693668,
+        "process_memory": {
+          "samples": 105,
+          "minimum_MiB": 26672,
+          "maximum_MiB": 26672
+        }
+      }
+    ],
+    "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+    "date": "2026-12-04",
+    "c1": {
+      "process_sampled_peak_GiB": 26.046875,
+      "tps": 38.07702761867106,
+      "tokens": 4096
+    },
+    "c8": {
+      "process_sampled_peak_GiB": 26.046875,
+      "tps": 196.09441613256448,
+      "tokens": 4096
+    }
+  },
+  "vllm_mtp4": {
+    "model_load_log_GiB": 21.79,
+    "graph_capture_reported_delta_GiB": -0.12,
+    "kv_pool_bytes": 5368709120,
+    "rounds": [
+      {
+        "concurrency": 1,
+        "output_tokens": 2048,
+        "wall_s": 35.74726221198216,
+        "process_memory": {
+          "samples": 69,
+          "minimum_MiB": 28449,
+          "maximum_MiB": 28455
+        }
+      },
+      {
+        "concurrency": 8,
+        "output_tokens": 2048,
+        "wall_s": 9.254997213021852,
+        "process_memory": {
+          "samples": 17,
+          "minimum_MiB": 28455,
+          "maximum_MiB": 28455
+        }
+      },
+      {
+        "concurrency": 8,
+        "output_tokens": 2048,
+        "wall_s": 9.179506035987288,
+        "process_memory": {
+          "samples": 17,
+          "minimum_MiB": 28455,
+          "maximum_MiB": 28455
+        }
+      },
+      {
+        "concurrency": 1,
+        "output_tokens": 2048,
+        "wall_s": 35.89773786102887,
+        "process_memory": {
+          "samples": 69,
+          "minimum_MiB": 28455,
+          "maximum_MiB": 28455
+        }
+      }
+    ],
+    "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+    "date": "2026-12-04",
+    "c1": {
+      "process_sampled_peak_GiB": 27.7880859375,
+      "tps": 57.17077250088496,
+      "tokens": 4096
+    },
+    "c8": {
+      "process_sampled_peak_GiB": 27.7880859375,
+      "tps": 222.1920463313901,
+      "tokens": 4096
+    }
+  }
+}

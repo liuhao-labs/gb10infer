@@ -1,0 +1,224 @@
+{
+  "date": "2026-12-05",
+  "host": "node0 / gb10-node0",
+  "hardware": "GPU-92f48e7b-1be1-5268-f7ca-4b0f5421ebbb, NVIDIA GB10, 580.159.03",
+  "model": "Tech2wild/Qwen4-35B-A3B-W4A16-FP8PLE",
+  "model_revision": "ee8dacf40c7a45f43a4ede1843499e99cbfb09b1",
+  "vllm": "0.1.dev26393+gf247de72b",
+  "reference_image": "sha256:b20a53a612d55298b1c4fe27af64c9e41216928120adce6166129fbd0cfb56a2",
+  "candidate_image": "sha256:12b01639d90c8fa94bee6a0056ffa403a81d5590fcf97a96b465eb6c99711a6b",
+  "candidate_revision": "f2abfd5c71ef0cbce9108eff42759c7c8322e609",
+  "source_seed": "45e039442a57f64e2e278d367e9b7aee2628d347",
+  "workload": "ShareGPT",
+  "prompt_lengths": [
+    39,
+    52,
+    33,
+    38,
+    390,
+    103,
+    414,
+    55
+  ],
+  "context": 8192,
+  "concurrencies": [
+    1,
+    8
+  ],
+  "repeats": 3,
+  "tokens_per_prompt": 256,
+  "mtp_depth": 4,
+  "reference_draft_tokens": 20260.0,
+  "candidate_verified_draft_tokens": 20198,
+  "decision": "incorrect",
+  "comparison": {
+    "exact": false,
+    "mismatched_requests": 47,
+    "scored_requests": 48,
+    "matched_prefix_tokens": 1710,
+    "expected_tokens": 12288,
+    "reference_unstable_requests": 16,
+    "first_error": {
+      "concurrency": 1,
+      "repeat": 0,
+      "key": "0/VqY6nTB_0",
+      "first_divergent_position": 144
+    },
+    "gain_pct": {
+      "1": 2.4204040447710407,
+      "8": -13.000147533006444
+    },
+    "cleared_margin": false,
+    "candidate": {
+      "1": {
+        "tps": 41.78155955063683,
+        "trial_tps": [
+          39.66328867684582,
+          42.90139219397496,
+          42.95437978725899
+        ],
+        "median_ttft_ms": 102.49622544506565
+      },
+      "8": {
+        "tps": 135.21561129094454,
+        "trial_tps": [
+          117.89763468257452,
+          141.71665520009853,
+          150.40943153590328
+        ],
+        "median_ttft_ms": 885.8158334624022
+      }
+    },
+    "reference": {
+      "1": {
+        "tps": 40.7941756726256,
+        "trial_tps": [
+          40.52822894321437,
+          40.31604979339364,
+          41.559767040083656
+        ],
+        "median_ttft_ms": 138.18414154229686
+      },
+      "8": {
+        "tps": 155.42050642240264,
+        "trial_tps": [
+          161.57055164757608,
+          135.6371492015863,
+          174.19739307444567
+        ],
+        "median_ttft_ms": 536.4159045275301
+      }
+    }
+  },
+  "post_hoc_reference_prefix_audit": {
+    "passed": false,
+    "metrics": {
+      "1": {
+        "prompts": 8,
+        "covered_prompts": 7,
+        "stable_tokens": 207,
+        "checked_tokens": 621,
+        "matching_tokens": 330,
+        "mismatched_sequences": 9
+      },
+      "8": {
+        "prompts": 8,
+        "covered_prompts": 6,
+        "stable_tokens": 146,
+        "checked_tokens": 438,
+        "matching_tokens": 337,
+        "mismatched_sequences": 2
+      }
+    }
+  },
+  "holdout_evaluated": false,
+  "new_campaign_quality_gate_sha256": "eed2c2572cd521eae2092747e18cf2eb23f667b2db043cad9a483ba84f08bf1c",
+  "profile": {
+    "decode_tokens": 15,
+    "input_tokens": 39,
+    "cpu_self": [
+      {
+        "op": "cudaStreamSynchronize",
+        "calls": 124,
+        "total_us": 187558.8
+      },
+      {
+        "op": "cudaMemcpyAsync",
+        "calls": 196,
+        "total_us": 104764.8
+      },
+      {
+        "op": "cudaGraphInstantiateWithFlags",
+        "calls": 3,
+        "total_us": 29417.9
+      },
+      {
+        "op": "cudaMalloc",
+        "calls": 6,
+        "total_us": 12026.3
+      },
+      {
+        "op": "cudaGraphLaunch",
+        "calls": 24,
+        "total_us": 11202.0
+      },
+      {
+        "op": "aten::mm",
+        "calls": 497,
+        "total_us": 4708.1
+      },
+      {
+        "op": "cudaLaunchKernel",
+        "calls": 1504,
+        "total_us": 2571.5
+      },
+      {
+        "op": "aten::empty",
+        "calls": 1568,
+        "total_us": 2482.7
+      },
+      {
+        "op": "Activity Buffer Request",
+        "calls": 2,
+        "total_us": 2028.4
+      },
+      {
+        "op": "_moe_C::moe_wna16_marlin_gemm",
+        "calls": 84,
+        "total_us": 1139.0
+      }
+    ],
+    "cuda_self": [
+      {
+        "op": "aten::mm",
+        "calls": 497,
+        "total_us": 105485.7
+      },
+      {
+        "op": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align8::Params)",
+        "calls": 67,
+        "total_us": 105359.3
+      },
+      {
+        "op": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8::Params)",
+        "calls": 1271,
+        "total_us": 90676.5
+      },
+      {
+        "op": "void marlin_moe_wna16::Marlin<1125899906909960l, 1125899907892224l, 1125899906909960l, 1125899906909960l, 128, 1, 8, 4, true, 4, 2, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, float const*, int4 const*, float const*, int4 const*, int const*, int const*, int const*, int const*, float const*, int, bool, int, int, int, int, int*, bool, bool, bool)",
+        "calls": 516,
+        "total_us": 44756.6
+      },
+      {
+        "op": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x2_tn_align2>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x2_tn_align2::Params)",
+        "calls": 516,
+        "total_us": 12965.0
+      },
+      {
+        "op": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_32x1_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_32x1_tn_align8::Params)",
+        "calls": 540,
+        "total_us": 12935.6
+      },
+      {
+        "op": "_delta",
+        "calls": 180,
+        "total_us": 4097.4
+      },
+      {
+        "op": "void at::native::sbtopk::gatherTopK<float, unsigned int, 2, false>(at::cuda::detail::TensorInfo<float const, unsigned int>, unsigned int, unsigned int, bool, unsigned int, unsigned int, at::cuda::detail::TensorInfo<float, unsigned int>, unsigned int, at::cuda::detail::TensorInfo<long, unsigned int>, unsigned int, float*)",
+        "calls": 244,
+        "total_us": 1899.1
+      },
+      {
+        "op": "void at::native::reduce_kernel<128, 4, at::native::ReduceOp<c10::BFloat16, at::native::func_wrapper_t<c10::BFloat16, at::native::sum_functor<c10::BFloat16, float, c10::BFloat16>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, c10::BFloat16, 4, 8> >(at::native::ReduceOp<c10::BFloat16, at::native::func_wrapper_t<c10::BFloat16, at::native::sum_functor<c10::BFloat16, float, c10::BFloat16>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, c10::BFloat16, 4, 8>)",
+        "calls": 258,
+        "total_us": 1159.3
+      },
+      {
+        "op": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+        "calls": 528,
+        "total_us": 1147.9
+      }
+    ]
+  }
+}

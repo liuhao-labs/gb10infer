@@ -1,0 +1,196 @@
+{
+  "model": "ee8dacf40c7a45f43a4ede1843499e99cbfb09b1",
+  "hardware": {
+    "gpu": "NVIDIA GB10",
+    "l2_bytes": 25165824,
+    "peak_gb_s": 273,
+    "spec": "https://docs.nvidia.com/dgx/dgx-spark/hardware.html",
+    "code_revision": "11aaf4b223fbfa9a40586b01da7a81bb1f62f7d0",
+    "date": "2026-12-05",
+    "inference_tree": "947083446f7a30806783338cc127e4376bfbaf82"
+  },
+  "weights": {
+    "target_body": 3578429440,
+    "target_head": 1025507328,
+    "target_lm_head": 1017118720,
+    "draft_body": 95555584,
+    "draft_mix": 8388608,
+    "prefix_head": 37748740,
+    "bf16_vocab_row": 4096,
+    "one_expert": 1769472
+  },
+  "concurrency": {
+    "1": {
+      "repeatability": [
+        {
+          "keys": [
+            "sharegpt/VqY6nTB_0"
+          ],
+          "output_hashes_match": true,
+          "per_round_counts_match": true
+        },
+        {
+          "keys": [
+            "sharegpt/RZIDcBY_0"
+          ],
+          "output_hashes_match": true,
+          "per_round_counts_match": true
+        },
+        {
+          "keys": [
+            "sharegpt/i0nDinx_0"
+          ],
+          "output_hashes_match": true,
+          "per_round_counts_match": true
+        },
+        {
+          "keys": [
+            "sharegpt/dnAApGX_0"
+          ],
+          "output_hashes_match": true,
+          "per_round_counts_match": true
+        },
+        {
+          "keys": [
+            "sharegpt/7at1ool_0"
+          ],
+          "output_hashes_match": true,
+          "per_round_counts_match": true
+        },
+        {
+          "keys": [
+            "sharegpt/YiKuJHN_0"
+          ],
+          "output_hashes_match": true,
+          "per_round_counts_match": true
+        },
+        {
+          "keys": [
+            "sharegpt/3nREEKO_0"
+          ],
+          "output_hashes_match": true,
+          "per_round_counts_match": true
+        },
+        {
+          "keys": [
+            "sharegpt/A9EFO84_0"
+          ],
+          "output_hashes_match": true,
+          "per_round_counts_match": true
+        }
+      ],
+      "full": {
+        "rounds": 869,
+        "output_tokens": 2048,
+        "emitted_per_round": 2.3567318757192175,
+        "accepted_draft_tokens": 1181,
+        "verified_draft_tokens": 3390,
+        "unique_target_experts_per_layer": 23.63512658227848,
+        "bytes_per_round": {
+          "target_dense": 4601576567.014959,
+          "target_experts": 1672867788.1518986,
+          "draft_dense": 372985662.7479862,
+          "draft_experts": 74340222.37974684,
+          "draft_prefix_and_mix": 179983440.41426927,
+          "draft_bf16_rows": 13709674.93670886
+        },
+        "bytes_total_per_round": 6915463355.64557,
+        "estimated_peak_ms_per_round": 25.33136760309732,
+        "weight_stream_tps": 93.03610893203629,
+        "ideal_cache_weight_bytes_per_round": 6452047484.713464,
+        "optimistic_cache_bound_tps": 99.71839227713299,
+        "measured_ms_per_round": 40.478938821970054,
+        "measured_engine_tps": 58.221187222430224
+      },
+      "steady": {
+        "rounds": 192,
+        "output_tokens": 461,
+        "emitted_per_round": 2.4010416666666665,
+        "accepted_draft_tokens": 269,
+        "verified_draft_tokens": 768,
+        "unique_target_experts_per_layer": 22.880859375,
+        "bytes_per_round": {
+          "target_dense": 4603936768.0,
+          "target_experts": 1619481600.0,
+          "draft_dense": 382222336.0,
+          "draft_experts": 73193472.0,
+          "draft_prefix_and_mix": 184549392.0,
+          "draft_bf16_rows": 14057472.0
+        },
+        "bytes_total_per_round": 6877441040.0,
+        "estimated_peak_ms_per_round": 25.19209172161172,
+        "weight_stream_tps": 95.30934124882008,
+        "ideal_cache_weight_bytes_per_round": 6401738756.0,
+        "optimistic_cache_bound_tps": 102.39161577558133,
+        "measured_ms_per_round": 39.64964845242017,
+        "measured_engine_tps": 60.55644275252356,
+        "all_four_accepted_at_measured_ms_tps": 126.1045228685957
+      }
+    },
+    "8": {
+      "repeatability": [
+        {
+          "keys": [
+            "sharegpt/VqY6nTB_0",
+            "sharegpt/RZIDcBY_0",
+            "sharegpt/i0nDinx_0",
+            "sharegpt/dnAApGX_0",
+            "sharegpt/7at1ool_0",
+            "sharegpt/YiKuJHN_0",
+            "sharegpt/3nREEKO_0",
+            "sharegpt/A9EFO84_0"
+          ],
+          "output_hashes_match": true,
+          "per_round_counts_match": true
+        }
+      ],
+      "full": {
+        "rounds": 135,
+        "output_tokens": 2048,
+        "emitted_per_round": 15.170370370370371,
+        "accepted_draft_tokens": 1148,
+        "verified_draft_tokens": 3534,
+        "unique_target_experts_per_layer": 102.85,
+        "bytes_per_round": {
+          "target_dense": 4603936768.0,
+          "target_experts": 7279607808.0,
+          "draft_dense": 379391059.43703705,
+          "draft_experts": 377356288.0,
+          "draft_prefix_and_mix": 183182359.46666667,
+          "draft_bf16_rows": 88416347.02222222
+        },
+        "bytes_total_per_round": 12911890629.925926,
+        "estimated_peak_ms_per_round": 47.29630267372134,
+        "weight_stream_tps": 320.7517186919411,
+        "ideal_cache_weight_bytes_per_round": 12228044212.325926,
+        "optimistic_cache_bound_tps": 338.6895761250559,
+        "measured_ms_per_round": 81.60081009932414,
+        "measured_engine_tps": 185.90955594564642
+      },
+      "steady": {
+        "rounds": 24,
+        "output_tokens": 441,
+        "emitted_per_round": 18.375,
+        "accepted_draft_tokens": 249,
+        "verified_draft_tokens": 768,
+        "unique_target_experts_per_layer": 115.33854166666667,
+        "bytes_per_round": {
+          "target_dense": 4603936768.0,
+          "target_experts": 8163532800.0,
+          "draft_dense": 382222336.0,
+          "draft_experts": 438386688.0,
+          "draft_prefix_and_mix": 184549392.0,
+          "draft_bf16_rows": 107608576.0
+        },
+        "bytes_total_per_round": 13880236560.0,
+        "estimated_peak_ms_per_round": 50.84335736263736,
+        "weight_stream_tps": 361.40414310056974,
+        "ideal_cache_weight_bytes_per_round": 13139095556.0,
+        "optimistic_cache_bound_tps": 381.78997775149446,
+        "measured_ms_per_round": 86.50772558758035,
+        "measured_engine_tps": 212.40877476771902,
+        "all_four_accepted_at_measured_ms_tps": 462.3864484739462
+      }
+    }
+  }
+}

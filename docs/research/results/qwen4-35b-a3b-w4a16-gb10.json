@@ -1,0 +1,499 @@
+{
+  "repository": "Tech2wild/Qwen4-35B-A3B-W4A16-FP8PLE",
+  "revision": "ee8dacf40c7a45f43a4ede1843499e99cbfb09b1",
+  "implementation": "b5ac44f8373e935ef11513908e733e3dff3d720e",
+  "gpu": "NVIDIA GB10, SM 12.1",
+  "versions": {
+    "gpu": "NVIDIA GB10, SM 12.1",
+    "driver": "580.159.03",
+    "implementation": "b5ac44f8373e935ef11513908e733e3dff3d720e",
+    "source_sha256": {
+      "src/gb10infer/__init__.py": "5469f135b380797580904e2609dd84c84e5b9d1fa739192280430e4158b3b25b",
+      "src/gb10infer/__main__.py": "e814ef434b4fb6a1c3bf017dc6f7d75e1bd5ac29374684bdf45aa2e19fa74a6c",
+      "src/gb10infer/cache.py": "7b6dd26b2f1fdcaa06397e283f0c23bd53e9c247383eb2a196d8e870807de3a5",
+      "src/gb10infer/engine.py": "58bfaab153fe9cb3399cb7516ea501fd8e4fdd8fb56316e81315b7f56accd867",
+      "src/gb10infer/model.py": "a7fb0994a7b9758a425c50e9a790badfb327e54222802b73df796c1befbb4208",
+      "src/gb10infer/moe.py": "93058c2a1593ebce8cc948f5a069092481038981f8a073cc31bfb3c9ab55f598",
+      "src/gb10infer/nvfp4.py": "3a0580a286bbeff59e7f7fab4cdc46d88f659142cdc333cb1a1f91107f713ced",
+      "src/gb10infer/ops.py": "77592d8149831c269fb7b065632800f817af77fe3d26ef4de55ae35b6e175ff9",
+      "src/gb10infer/qwen4.py": "aa8c5e1af8ce9ae688e0ebeb7a0a2eb96396e42ddd9907dd45e665389dc33a86",
+      "src/gb10infer/qwen4_ops.py": "bd9d90f8f23838c570112d1180bc28b96542b4f59c3afc2d49bb7e430cceaa55",
+      "src/gb10infer/server.py": "6af9940d4c6a0932518edb625ffb60e63b5e2bcdb6230f6e64fdcc0278f8d832",
+      "src/gb10infer/tokenization.py": "7fae9a1defbfebf6b182699550211d5f18f5fdde433db0abc30b4f6950b5c89d",
+      "benchmarks/engine/bench_public.py": "8f73100a93d9fcad2227fbd27d8f8b9f5f886037c3670692b8a80e8b04921af1",
+      "tools/stream_chat.py": "3a3da1aed8f3788c35ce836a5ce832b71191371c99725fbf53d0c4f09355c1a6"
+    },
+    "native_image": "local/vllm-qwen35:26.07-xgrammar-0.2.4",
+    "native_image_id": "sha256:12b01639d90c8fa94bee6a0056ffa403a81d5590fcf97a96b465eb6c99711a6b",
+    "native_torch": "2.13.0a0+9186a08b2c.nv26.7.59513937",
+    "native_vllm_ops": "0.24.0+092c4842.nv26.7.59534043",
+    "stock_image": "docker.io/vllm/vllm-openai:qwen4",
+    "stock_arm64_manifest": "sha256:d835af2c76ac370346ada7d8e8e61152fbf0a401b03f7732be3039fb49951d67",
+    "stock_image_id": "sha256:b20a53a612d55298b1c4fe27af64c9e41216928120adce6166129fbd0cfb56a2",
+    "stock_torch_transformers_vllm": [
+      "2.14.0+cu132 5.24.1 0.1.dev26393+gf247de72b",
+      "built against CUDA 13.2"
+    ],
+    "official_model": "Qwen/Qwen4-35B-A3B",
+    "official_revision": "849378c8db0d4537b7c6731738147378729d8920",
+    "context_limit": 8192,
+    "budget": 512,
+    "prefill_chunk": 256,
+    "eight_prompts": true,
+    "mtp_depth": 4,
+    "decode": "greedy",
+    "native_draft_vocab_prefix": 32768,
+    "served_live_port": 18240
+  },
+  "tests_passed": 43,
+  "input_tokens": [
+    39,
+    52,
+    33,
+    38,
+    390,
+    103,
+    414,
+    55
+  ],
+  "output_each": 256,
+  "weight_files_GiB": 42.577201226726174,
+  "ple_shards": 128,
+  "ple_table_GiB": 19.07391357421875,
+  "native_load_s": 73.59446959407069,
+  "native_torch_allocated_after_load_GiB": 24.5760235786438,
+  "native_kv_GiB": 0.99969482421875,
+  "native_indexer_GiB": 0.12496185302734375,
+  "native_ple_file_rss_at_load_MiB": 0.0,
+  "native_ple_file_rss_after_long_MiB": 2298.5078125,
+  "speed": {
+    "c1": {
+      "native": {
+        "tps": 44.03611016495003,
+        "wall_s": 93.0145733730169,
+        "output_tokens": 4096,
+        "per_run_tps": [
+          38.766248649861545,
+          50.96414694989505
+        ],
+        "accept_fraction": 0.34837758112094397,
+        "draft_tokens_verified": 6780,
+        "accepted_drafts": 2362,
+        "memory_waves": [
+          {
+            "samples": 106,
+            "peak_GiB": 25.640625
+          },
+          {
+            "samples": 80,
+            "peak_GiB": 25.69921875
+          }
+        ],
+        "process_sampled_peak_GiB": 25.69921875,
+        "repeat_response_hash_matches": 8,
+        "torch_peak_allocated_GiB": 24.680851936340332,
+        "torch_peak_reserved_GiB": 25.3203125
+      },
+      "vllm": {
+        "tps": 40.3298191193321,
+        "wall_s": 101.56256808096077,
+        "output_tokens": 4096,
+        "per_run_tps": [
+          40.40710477607815,
+          40.25282854287131
+        ],
+        "accept_fraction": 0.35562130177514795,
+        "draft_tokens_verified": 6760.0,
+        "accepted_drafts": 2404.0,
+        "memory_waves": [
+          {
+            "samples": 99,
+            "peak_GiB": 29.8359375
+          },
+          {
+            "samples": 99,
+            "peak_GiB": 29.837890625
+          }
+        ],
+        "process_sampled_peak_GiB": 29.837890625,
+        "repeat_response_hash_matches": 0
+      },
+      "native_vs_vllm_pct": 9.189952066611973,
+      "vllm_plain": {
+        "tps": 34.287979855290985,
+        "wall_s": 119.4587729369523,
+        "output_tokens": 4096,
+        "per_run_tps": [
+          34.18122249988271,
+          34.39540616517208
+        ],
+        "memory_waves": [
+          {
+            "samples": 117,
+            "peak_GiB": 29.029296875
+          },
+          {
+            "samples": 116,
+            "peak_GiB": 29.029296875
+          }
+        ],
+        "process_sampled_peak_GiB": 29.029296875
+      }
+    },
+    "c8": {
+      "native": {
+        "tps": 103.59402122890238,
+        "wall_s": 39.53896133590024,
+        "output_tokens": 4096,
+        "per_run_tps": [
+          97.50671510650645,
+          110.49199318778824
+        ],
+        "accept_fraction": 0.3495059725704173,
+        "draft_tokens_verified": 6781,
+        "accepted_drafts": 2370,
+        "memory_waves": [
+          {
+            "samples": 43,
+            "peak_GiB": 25.69921875
+          },
+          {
+            "samples": 37,
+            "peak_GiB": 25.69921875
+          }
+        ],
+        "process_sampled_peak_GiB": 25.69921875,
+        "repeat_response_hash_matches": 0,
+        "torch_peak_allocated_GiB": 24.724030017852783,
+        "torch_peak_reserved_GiB": 25.3203125
+      },
+      "vllm": {
+        "tps": 166.5917138104884,
+        "wall_s": 24.587057220982388,
+        "output_tokens": 4096,
+        "per_run_tps": [
+          167.65957108396,
+          165.53737323868893
+        ],
+        "accept_fraction": 0.35835315101070153,
+        "draft_tokens_verified": 6728.0,
+        "accepted_drafts": 2411.0,
+        "memory_waves": [
+          {
+            "samples": 23,
+            "peak_GiB": 29.8359375
+          },
+          {
+            "samples": 24,
+            "peak_GiB": 29.837890625
+          }
+        ],
+        "process_sampled_peak_GiB": 29.837890625,
+        "repeat_response_hash_matches": 0
+      },
+      "native_vs_vllm_pct": -37.815621882160954,
+      "vllm_plain": {
+        "tps": 168.03930182284756,
+        "wall_s": 24.37525004905183,
+        "output_tokens": 4096,
+        "per_run_tps": [
+          168.01438511498358,
+          168.064225922155
+        ],
+        "memory_waves": [
+          {
+            "samples": 24,
+            "peak_GiB": 29.029296875
+          },
+          {
+            "samples": 24,
+            "peak_GiB": 29.029296875
+          }
+        ],
+        "process_sampled_peak_GiB": 29.029296875
+      }
+    }
+  },
+  "native_first_run_during_image_import_tps": {
+    "c1": 40.11386533859719,
+    "c8": 93.57790172008903
+  },
+  "quality": {
+    "same_teacher_top1": 983,
+    "teacher_positions": 1124,
+    "native_mtp_vs_plain_exact_first32": 4,
+    "native_mtp_vs_vllm_exact_first32": 3,
+    "smoke_replies": {
+      "用中文说出日本首都，只回答城市名。": "东京",
+      "What is 17 times 23? Answer with the number only.": "391"
+    },
+    "math_correct": 8,
+    "eager_reference": [
+      {
+        "key": "sharegpt/VqY6nTB_0",
+        "positions": 39,
+        "equal_top1": 37,
+        "within_top5": 38,
+        "reference_top1": [
+          25,
+          271,
+          6065,
+          3296,
+          198,
+          198,
+          198,
+          198,
+          198,
+          198,
+          35,
+          198,
+          6065,
+          248069,
+          248069,
+          87,
+          513,
+          264,
+          440,
+          279,
+          220,
+          1881,
+          279,
+          1303,
+          318,
+          4437,
+          1052,
+          11,
+          279,
+          7832,
+          6859,
+          248044,
+          248068,
+          248044,
+          248044,
+          198,
+          248068,
+          248069,
+          9175
+        ],
+        "minimum_cosine": 0.9757624864578247,
+        "mean_cosine": 0.994773268699646,
+        "relative_l2": 0.10206747055053711
+      },
+      {
+        "key": "sharegpt/dnAApGX_0",
+        "positions": 38,
+        "equal_top1": 37,
+        "within_top5": 38,
+        "reference_top1": [
+          25,
+          271,
+          6065,
+          3296,
+          198,
+          198,
+          198,
+          198,
+          198,
+          198,
+          20,
+          198,
+          6065,
+          248069,
+          248069,
+          87,
+          449,
+          1970,
+          310,
+          3165,
+          279,
+          1510,
+          1324,
+          29094,
+          25,
+          328,
+          2526,
+          12563,
+          3790,
+          13,
+          248044,
+          248044,
+          248044,
+          248044,
+          248069,
+          248068,
+          248069,
+          2
+        ],
+        "minimum_cosine": 0.9605602025985718,
+        "mean_cosine": 0.9927281737327576,
+        "relative_l2": 0.11853736639022827
+      },
+      {
+        "key": "sharegpt/YiKuJHN_0",
+        "positions": 103,
+        "equal_top1": 91,
+        "within_top5": 102,
+        "reference_top1": [
+          25,
+          271,
+          6065,
+          3296,
+          198,
+          198,
+          198,
+          198,
+          198,
+          198,
+          20,
+          198,
+          6065,
+          248069,
+          248069,
+          87,
+          513,
+          279,
+          803,
+          1881,
+          264,
+          321,
+          321,
+          9978,
+          12,
+          318,
+          328,
+          471,
+          264,
+          4346,
+          264,
+          314,
+          1865,
+          248044,
+          471,
+          5598,
+          11,
+          310,
+          3234,
+          2253,
+          78814,
+          248044,
+          33883,
+          248044,
+          12674,
+          3115,
+          11,
+          248044,
+          13,
+          12674,
+          1979,
+          321,
+          8486,
+          1121,
+          11,
+          248044,
+          12674,
+          1979,
+          11,
+          248044,
+          579,
+          220,
+          279,
+          348,
+          12674,
+          289,
+          3115,
+          13,
+          248044,
+          248044,
+          248044,
+          4661,
+          279,
+          271,
+          2902,
+          5972,
+          9978,
+          12,
+          11,
+          279,
+          248044,
+          2253,
+          7271,
+          13,
+          248044,
+          248044,
+          248044,
+          248044,
+          314,
+          248044,
+          248044,
+          248044,
+          4338,
+          279,
+          494,
+          248044,
+          248044,
+          248044,
+          198,
+          271,
+          248068,
+          248069,
+          2
+        ],
+        "minimum_cosine": 0.676121711730957,
+        "mean_cosine": 0.9781522154808044,
+        "relative_l2": 0.21714197099208832
+      }
+    ],
+    "vllm_plain_vs_mtp_teacher_matches": 1003,
+    "native_vs_vllm_plain_teacher_matches": 973,
+    "vllm_plain_top5_probe": {
+      "positions": 1116,
+      "top1": 962,
+      "within_top5": 1087
+    },
+    "same_input_layer_check": {
+      "positions": 103,
+      "maximum_relative_l2": {
+        "ple": 1.655327832850162e-05,
+        "attn_hyper": 0.003678910667076707,
+        "inject": 0.010051509365439415,
+        "attention_core": 0.0040137129835784435,
+        "mlp_hyper": 0.0032152163330465555,
+        "moe": 0.0023335872683674097
+      },
+      "final_residual_relative_l2": 0.22801831364631653,
+      "final_mean_logits_cosine": 0.9781522154808044
+    }
+  },
+  "ple_lookup_audit": {
+    "rows": 10,
+    "table_shards_touched": 99,
+    "matched_values": 20480,
+    "total_values": 20480,
+    "fp8_bytes": 20480458752,
+    "file_rss_KiB_before": 0,
+    "file_rss_KiB_mapped": 8192,
+    "file_rss_KiB_sampled": 28352
+  },
+  "long": {
+    "input": 4111,
+    "output": "# Research Description\n\n**Topic:** China's abrupt abandonment of its \"zero-COVID\" policy in late 2022 and the resulting public health crisis, including government preparedness failures, healthcare system strain, vaccination gaps among the elderly, medicine shortages, unreliable official data, and projected death toll estimates ranging from",
+    "ttft_s": 8.30438732902985,
+    "total_s": 10.144564151996747,
+    "counts": {
+      "proposed_draft_tokens": 112,
+      "target_steps": 46,
+      "prefill_tokens": 4111,
+      "partial_prompt_chunks": 16,
+      "output_tokens": 64,
+      "verified_draft_tokens": 112,
+      "accepted_draft_tokens": 34
+    },
+    "output_tps": 6.308797405298376
+  },
+  "live_http": {
+    "verified_unit": "active",
+    "port": 18240,
+    "answer": "391",
+    "stream_chunks": 2
+  }
+}

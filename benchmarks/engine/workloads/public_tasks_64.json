@@ -1,0 +1,516 @@
+{
+  "description": "64 public requests for quick engine regression (8 per workload). Multi-turn records use the first user turn. The selection is local to this project.",
+  "selection": {
+    "seed": "gb10-public-tasks-v1",
+    "algorithm": "Inside each stratum include its example anchor, if specified, then take the smallest SHA-256 values of seed|source|ID. MT-Bench and AlignBench each take one ID per upstream category.",
+    "anchors": {
+      "spec_bench": [
+        82,
+        121,
+        161,
+        241,
+        322,
+        402,
+        481
+      ],
+      "human_eval": [
+        "HumanEval/0"
+      ],
+      "alignbench": [
+        428
+      ]
+    }
+  },
+  "tokenization": {
+    "model": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "chat": "upstream first user turn; apply_chat_template(add_generation_prompt=True, enable_thinking=False), no added system message",
+    "completion": "raw original prompt, add_special_tokens=False",
+    "truncation": false
+  },
+  "sources": {
+    "spec_bench": {
+      "repository": "hemingkx/Spec-Bench",
+      "revision": "fd2c1cd7d2201ef71db4c5f4e455008f017967bf",
+      "path": "data/spec_bench/question.jsonl",
+      "url": "https://raw.githubusercontent.com/hemingkx/Spec-Bench/fd2c1cd7d2201ef71db4c5f4e455008f017967bf/data/spec_bench/question.jsonl",
+      "file_sha256": "4b6d33e79484f9841c487ee87d1cf6aa8c6066f61d5d482ff09e5a007fafdf04",
+      "original_rows": 480,
+      "id_field": "question_id",
+      "text_field": "turns[0]",
+      "format": "chat"
+    },
+    "human_eval": {
+      "repository": "openai/human-eval",
+      "revision": "b9453e8f1865df0a0057a1383767caa400acfbcf",
+      "path": "data/HumanEval.jsonl.gz",
+      "url": "https://raw.githubusercontent.com/openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
+      "file_sha256": "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef",
+      "original_rows": 164,
+      "id_field": "task_id",
+      "text_field": "prompt",
+      "format": "completion"
+    },
+    "alignbench": {
+      "repository": "THUDM/AlignBench",
+      "revision": "650591371822a1e04446af656ba3792ea3d5c2bb",
+      "path": "data/data_v1.1_release.jsonl",
+      "url": "https://raw.githubusercontent.com/THUDM/AlignBench/650591371822a1e04446af656ba3792ea3d5c2bb/data/data_v1.1_release.jsonl",
+      "file_sha256": "6ad5cdb2d552d2557aca18d0dcabaf19ff59fd18bef98eef880296c0478bbd11",
+      "original_rows": 683,
+      "id_field": "question_id",
+      "text_field": "question",
+      "format": "chat"
+    }
+  },
+  "tasks": [
+    {
+      "workload": "mt_bench_first_turn",
+      "source": "spec_bench",
+      "id": 82,
+      "input_sha256": "3a10cad88c0e1c791b33ee9b50c35a5e024f0e1a9d9e361ea77bab32d47f0e25",
+      "input_tokens": 58
+    },
+    {
+      "workload": "mt_bench_first_turn",
+      "source": "spec_bench",
+      "id": 91,
+      "input_sha256": "2168c49b9e1ac6df386c54cb9aab2c8c66ef2b644fa8e4e988805d7d0febf8e4",
+      "input_tokens": 44
+    },
+    {
+      "workload": "mt_bench_first_turn",
+      "source": "spec_bench",
+      "id": 102,
+      "input_sha256": "b867a9e638ca31cbadad6e7a933ec12438cb9f7845a0091d8535e34345408d1e",
+      "input_tokens": 48
+    },
+    {
+      "workload": "mt_bench_first_turn",
+      "source": "spec_bench",
+      "id": 116,
+      "input_sha256": "3def50bbb551b2b71d39b5270ae21e41eceefcb723dc6175cbe841d24116c189",
+      "input_tokens": 33
+    },
+    {
+      "workload": "mt_bench_first_turn",
+      "source": "spec_bench",
+      "id": 121,
+      "input_sha256": "c689db0522c75b449c3daafce88b1b97c1893c09513e2f33fa6f0a47c1cc3bef",
+      "input_tokens": 38
+    },
+    {
+      "workload": "mt_bench_first_turn",
+      "source": "spec_bench",
+      "id": 135,
+      "input_sha256": "e59f8a35769cd1462876a0aa08801127caa5f2b6f58caac762ec08c3ba642eed",
+      "input_tokens": 172
+    },
+    {
+      "workload": "mt_bench_first_turn",
+      "source": "spec_bench",
+      "id": 147,
+      "input_sha256": "4dd9a1e802915aa8785f199300e9b0f3598dd014b9dfedbcbdf4570b3556c68b",
+      "input_tokens": 74
+    },
+    {
+      "workload": "mt_bench_first_turn",
+      "source": "spec_bench",
+      "id": 156,
+      "input_sha256": "91c72372944681e51d9a06d0e5a162d7bdb94ff69ddf9268c7360937ef875583",
+      "input_tokens": 33
+    },
+    {
+      "workload": "translation",
+      "source": "spec_bench",
+      "id": 161,
+      "input_sha256": "8a87a2dc4ac12a9044cee747a80ec552351d7a0200e9f5dece377ae766f62d61",
+      "input_tokens": 37
+    },
+    {
+      "workload": "translation",
+      "source": "spec_bench",
+      "id": 223,
+      "input_sha256": "75edcc74608f5335cd507fed48c7c20d9dfe79d992f0b444763412bebc26683c",
+      "input_tokens": 47
+    },
+    {
+      "workload": "translation",
+      "source": "spec_bench",
+      "id": 226,
+      "input_sha256": "fcc5e78359996a787c8a308395b3edbf1f80ee5fe3dc76046b6dfd3c7ab50db5",
+      "input_tokens": 56
+    },
+    {
+      "workload": "translation",
+      "source": "spec_bench",
+      "id": 218,
+      "input_sha256": "b9c78643fc158ff9cf1b02ebae5c67b925de7e450ebad09f402b479804b6aaa9",
+      "input_tokens": 66
+    },
+    {
+      "workload": "translation",
+      "source": "spec_bench",
+      "id": 222,
+      "input_sha256": "4c551923c6523aeffd01fab6d924114f1159365073d42cbbea105b5e80056d79",
+      "input_tokens": 33
+    },
+    {
+      "workload": "translation",
+      "source": "spec_bench",
+      "id": 204,
+      "input_sha256": "30089d7235fecd2af9193908d667cdafdc6d8eb702beec808e7473265f9adc63",
+      "input_tokens": 40
+    },
+    {
+      "workload": "translation",
+      "source": "spec_bench",
+      "id": 213,
+      "input_sha256": "46e1a2ed8b11c979b40b6cfcb8c4f3008efcb9df23babeea185d0b6c27be9321",
+      "input_tokens": 49
+    },
+    {
+      "workload": "translation",
+      "source": "spec_bench",
+      "id": 184,
+      "input_sha256": "e8e453458e0cfec3cd4bd3419c5bbf61da4aef035ea2dd0c5857070378c4ebdd",
+      "input_tokens": 78
+    },
+    {
+      "workload": "summarization",
+      "source": "spec_bench",
+      "id": 241,
+      "input_sha256": "6a0fb44e7d07da349e34e131c8fd5717a095cd58a5ce17f2fe527efe5f84e2ab",
+      "input_tokens": 689
+    },
+    {
+      "workload": "summarization",
+      "source": "spec_bench",
+      "id": 290,
+      "input_sha256": "e3e3c640bd6996ceee183606e7de1a0be631f84813f341230a9ac40c9e2d1c1a",
+      "input_tokens": 712
+    },
+    {
+      "workload": "summarization",
+      "source": "spec_bench",
+      "id": 305,
+      "input_sha256": "cf1a75f8084ff039550e01798e0c239b7ac474c129b4b1dfa377f1c7e7becf3f",
+      "input_tokens": 365
+    },
+    {
+      "workload": "summarization",
+      "source": "spec_bench",
+      "id": 252,
+      "input_sha256": "febdfddb5183c5fd0f8ebb6b3847308bcb0d69f18e86674544cb0748594e68c9",
+      "input_tokens": 700
+    },
+    {
+      "workload": "summarization",
+      "source": "spec_bench",
+      "id": 309,
+      "input_sha256": "98cc3a2edfff4002dda16e40bc83fc6326d172b488d9eb22c7ad58838868702f",
+      "input_tokens": 548
+    },
+    {
+      "workload": "summarization",
+      "source": "spec_bench",
+      "id": 318,
+      "input_sha256": "eff586038a54e1e69bd0a8063a0573f3974d16a931499377440ee5b930ff99fa",
+      "input_tokens": 1307
+    },
+    {
+      "workload": "summarization",
+      "source": "spec_bench",
+      "id": 247,
+      "input_sha256": "a349a3e039f553d81a2453fd537867dbaa6a7162478d1c1984a4ba1f5431dddf",
+      "input_tokens": 688
+    },
+    {
+      "workload": "summarization",
+      "source": "spec_bench",
+      "id": 242,
+      "input_sha256": "c4bb6a3f576afaaef208bea10b7a8b07f66230b8d14cd64f0e50016c7b2c9b37",
+      "input_tokens": 644
+    },
+    {
+      "workload": "qa",
+      "source": "spec_bench",
+      "id": 322,
+      "input_sha256": "ac5fd0f910a4a36d44dbcf123082dc2e98b7dfa9ecfd3c06a1ce9d124b03ed49",
+      "input_tokens": 26
+    },
+    {
+      "workload": "qa",
+      "source": "spec_bench",
+      "id": 380,
+      "input_sha256": "ac91b9859191ff874d8806e39be4e173885e7d5b84e3f8453ff490021cedd3da",
+      "input_tokens": 25
+    },
+    {
+      "workload": "qa",
+      "source": "spec_bench",
+      "id": 398,
+      "input_sha256": "e44b88e8d80113cd8149472bc9446f81813c2d46a9ed88cc5835a9753a3aeffc",
+      "input_tokens": 23
+    },
+    {
+      "workload": "qa",
+      "source": "spec_bench",
+      "id": 361,
+      "input_sha256": "e7846ffd207a9e5490a92b1cc46f36fd812ed55fcf3d9e6d88e10a05d4a2ae7e",
+      "input_tokens": 30
+    },
+    {
+      "workload": "qa",
+      "source": "spec_bench",
+      "id": 385,
+      "input_sha256": "c5a48cb1be73df27ff40d20cb03549ef2b2eefb45b0eba75ac1caed657ae7fe4",
+      "input_tokens": 22
+    },
+    {
+      "workload": "qa",
+      "source": "spec_bench",
+      "id": 360,
+      "input_sha256": "30bc90e1c27ca8dd87364809ffd633509ea4e9f50e5b4deb7cba9834403f7d55",
+      "input_tokens": 24
+    },
+    {
+      "workload": "qa",
+      "source": "spec_bench",
+      "id": 323,
+      "input_sha256": "efa49c20170fa288f7df06387345192fe7febe1f61e0a297ae9a78a29b92f3bd",
+      "input_tokens": 23
+    },
+    {
+      "workload": "qa",
+      "source": "spec_bench",
+      "id": 381,
+      "input_sha256": "13e85f12215d0c39f1074af1c492a40433ac282fd32a7d1d7f1e49006d4ff718",
+      "input_tokens": 23
+    },
+    {
+      "workload": "math_reasoning",
+      "source": "spec_bench",
+      "id": 402,
+      "input_sha256": "7810cb6f7d1e2ec732197a85f05988002b179c41adfcc03895d287e4568c53b5",
+      "input_tokens": 63
+    },
+    {
+      "workload": "math_reasoning",
+      "source": "spec_bench",
+      "id": 459,
+      "input_sha256": "d6127e25bd379fb9337df13b6d1e318b9705988287fe100a8b4c3d7a90019b1e",
+      "input_tokens": 46
+    },
+    {
+      "workload": "math_reasoning",
+      "source": "spec_bench",
+      "id": 405,
+      "input_sha256": "3af5503ad498c930a6d12fd65ee426d9aa42ce206a7ef125733660a33aa7372a",
+      "input_tokens": 119
+    },
+    {
+      "workload": "math_reasoning",
+      "source": "spec_bench",
+      "id": 417,
+      "input_sha256": "df0b27fa9460122f57ba50fee17a09561195bab74c26384cebf1f47a1dbd81b9",
+      "input_tokens": 52
+    },
+    {
+      "workload": "math_reasoning",
+      "source": "spec_bench",
+      "id": 422,
+      "input_sha256": "f2e3baa08b2afa6c6662bcb475c5b1a8cbfb2613ba6785fdbbed53d31c545d95",
+      "input_tokens": 88
+    },
+    {
+      "workload": "math_reasoning",
+      "source": "spec_bench",
+      "id": 445,
+      "input_sha256": "0246c431c39aa3351713edd9f897904b632abc5414727b7e0bb7ffb51e0804a1",
+      "input_tokens": 95
+    },
+    {
+      "workload": "math_reasoning",
+      "source": "spec_bench",
+      "id": 449,
+      "input_sha256": "ad6ac817d85d7f018d9bcd3a8d998254ad1de3c1b45182d58c41fd9c50dbc05d",
+      "input_tokens": 42
+    },
+    {
+      "workload": "math_reasoning",
+      "source": "spec_bench",
+      "id": 440,
+      "input_sha256": "477ccaf5ccaf202145cbe574456faf5de3dd15eaa57124ec964d4c1e6b74233b",
+      "input_tokens": 69
+    },
+    {
+      "workload": "rag",
+      "source": "spec_bench",
+      "id": 481,
+      "input_sha256": "f390bf101216319298fea8fb078a1935c386de9f07d3ff727a2e477e77e3a754",
+      "input_tokens": 655
+    },
+    {
+      "workload": "rag",
+      "source": "spec_bench",
+      "id": 496,
+      "input_sha256": "dd96de9ead08fc0711bd93cb41a6233eb5283f81b833cfee79a6917050fefc10",
+      "input_tokens": 649
+    },
+    {
+      "workload": "rag",
+      "source": "spec_bench",
+      "id": 522,
+      "input_sha256": "8ca85fb5f7c554c5f9d48d86e5b958a0f05955c9ceebc0a12c7d71bdac14f0aa",
+      "input_tokens": 835
+    },
+    {
+      "workload": "rag",
+      "source": "spec_bench",
+      "id": 483,
+      "input_sha256": "a804e74366927868f40b6f0f98f7db3fa5c1a7ff695e04bc624ff2154baa639c",
+      "input_tokens": 789
+    },
+    {
+      "workload": "rag",
+      "source": "spec_bench",
+      "id": 526,
+      "input_sha256": "e58b6a64fa1d71fcb7cf9ee202a0f7eb7c249826cd41fb94530a084eb1265ee5",
+      "input_tokens": 709
+    },
+    {
+      "workload": "rag",
+      "source": "spec_bench",
+      "id": 537,
+      "input_sha256": "4a2766770c42fefe2c16d9bd997ddc10e7494c047007bf8a904d0089a0926dc6",
+      "input_tokens": 697
+    },
+    {
+      "workload": "rag",
+      "source": "spec_bench",
+      "id": 503,
+      "input_sha256": "b4dacedcb63fbb3ba832c81cd79671f98461626fef4cf0fa029d2114424cbb9e",
+      "input_tokens": 630
+    },
+    {
+      "workload": "rag",
+      "source": "spec_bench",
+      "id": 531,
+      "input_sha256": "41bff678edb0df0c2ddd3fd0be6e93cd19e01cab7db733b9a259c94273a8b379",
+      "input_tokens": 640
+    },
+    {
+      "workload": "code_completion",
+      "source": "human_eval",
+      "id": "HumanEval/0",
+      "input_sha256": "00b2e074e127a6a9d1376278bef732933760ab706057ec755a8c2642217b557a",
+      "input_tokens": 123
+    },
+    {
+      "workload": "code_completion",
+      "source": "human_eval",
+      "id": "HumanEval/9",
+      "input_sha256": "583b281fbe1bf261fbade6e1a03119de96084ac87b508387f0d23c3b0cfdbbdb",
+      "input_tokens": 99
+    },
+    {
+      "workload": "code_completion",
+      "source": "human_eval",
+      "id": "HumanEval/109",
+      "input_sha256": "e68cbac960bfb695527850d504ec27806e0f41a7711920d0a9e3152369179146",
+      "input_tokens": 304
+    },
+    {
+      "workload": "code_completion",
+      "source": "human_eval",
+      "id": "HumanEval/75",
+      "input_sha256": "f471343f29b4ca3b2e1da0d10fd5459e0f13b7a9cef2897ed4ce88e88bde5db9",
+      "input_tokens": 82
+    },
+    {
+      "workload": "code_completion",
+      "source": "human_eval",
+      "id": "HumanEval/98",
+      "input_sha256": "c59b8aa1ac5937e60adc6e6d0d4e1dd3b24ae04f158915d618d3eb210b02028d",
+      "input_tokens": 72
+    },
+    {
+      "workload": "code_completion",
+      "source": "human_eval",
+      "id": "HumanEval/14",
+      "input_sha256": "f4eca2c1c9ceb5ca5b0b0885dfd75fb4f768967fd2e53640176e413a499cc165",
+      "input_tokens": 57
+    },
+    {
+      "workload": "code_completion",
+      "source": "human_eval",
+      "id": "HumanEval/100",
+      "input_sha256": "bec48d3dcd0c53db5bf1a185da2df8f0b1d58608c9c953c96f090d38e8fb0a98",
+      "input_tokens": 139
+    },
+    {
+      "workload": "code_completion",
+      "source": "human_eval",
+      "id": "HumanEval/153",
+      "input_sha256": "c0ecd987e3c84c2b50926b5a4061c8386ec1e6b0704e3ce8630d46ca5a3144ca",
+      "input_tokens": 280
+    },
+    {
+      "workload": "chinese_instruction",
+      "source": "alignbench",
+      "id": 65,
+      "input_sha256": "e0d216a9afcd2433d030b618f496baf0f10de09233615a563caba154c4572a38",
+      "input_tokens": 16
+    },
+    {
+      "workload": "chinese_instruction",
+      "source": "alignbench",
+      "id": 517,
+      "input_sha256": "7f53724742c60a03227e55c3b7615928d8b817a69061d17b23a53affda07d2a7",
+      "input_tokens": 49
+    },
+    {
+      "workload": "chinese_instruction",
+      "source": "alignbench",
+      "id": 270,
+      "input_sha256": "39ca29303110553490cb4bfff2d98bfd34287139ab0b831bb2115afde300993e",
+      "input_tokens": 47
+    },
+    {
+      "workload": "chinese_instruction",
+      "source": "alignbench",
+      "id": 202,
+      "input_sha256": "793788e313ed30c178d06dc451021a2bd356fd8e08b0a57b13b4ad7819fce44d",
+      "input_tokens": 24
+    },
+    {
+      "workload": "chinese_instruction",
+      "source": "alignbench",
+      "id": 428,
+      "input_sha256": "feb04e34c83210d7ea153dcdddc24d194dd8a2180a2762f4c988423765cb159e",
+      "input_tokens": 438
+    },
+    {
+      "workload": "chinese_instruction",
+      "source": "alignbench",
+      "id": 652,
+      "input_sha256": "38b0b35c352ee2003510b9b8ed22e71d2d105772b603c145c92745fa02eeb851",
+      "input_tokens": 28
+    },
+    {
+      "workload": "chinese_instruction",
+      "source": "alignbench",
+      "id": 632,
+      "input_sha256": "91cdd5d6e7992c9418b39524b85e410052d125b702b8bace4ca56f7fa8d4ec92",
+      "input_tokens": 94
+    },
+    {
+      "workload": "chinese_instruction",
+      "source": "alignbench",
+      "id": 340,
+      "input_sha256": "9b1bca2657e9ab0da180d6a3efcf3724c475cb01966b63ed7b0bdbd2613f0317",
+      "input_tokens": 107
+    }
+  ]
+}

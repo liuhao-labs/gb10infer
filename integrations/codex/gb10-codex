@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Launch the separately installed official Codex CLI against the local GB10."""
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from threading import Thread
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))
+from integrations.codex import provider
+from tools import stream_chat
+
+
+def main(args):
+    root = Path.home() / ".local/share/gb10-codex"
+    binary = root / "runtime/bin/codex"
+    state = root / "state"
+    if not binary.is_file() or not (state / "config.toml").is_file():
+        sys.exit("请先运行 integrations/codex/install.sh 安装独立版 GB10 Codex。")
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("CODEX_", "OPENAI_"))}
+    env["PATH"] = os.pathsep.join([str(binary.parent), env.get("PATH", os.defpath)])
+    env["npm_config_prefix"] = str(root / "runtime")
+    env["npm_config_cache"] = str(root / "npm-cache")
+    # The fresh CLI and its children see private config, credentials, sessions and SQLite databases.
+    command = ["bwrap", "--die-with-parent", "--dev-bind", "/", "/", "--bind", str(state),
+               str(Path.home() / ".codex"), "--", str(binary), "--no-daemon",
+               "-c", "model_catalog_json=" + json.dumps(str(HERE / "model-catalog.json"))]
+    if any(a in ("--version", "-V", "--help", "-h") for a in args) or (args and args[0] in (
+            "login", "logout", "features", "debug", "completion", "doctor")):
+        os.execvpe(command[0], [*command, *args], env)
+    backend = stream_chat.connect("native")
+    with provider.server(backend) as httpd:
+        thread = Thread(target=httpd.serve_forever, daemon=True)
+        thread.start()
+        base = f"http://127.0.0.1:{httpd.server_port}/v1"
+        try:
+            proc = subprocess.Popen([*command, "-c", "model_providers.gb10infer.base_url=" + json.dumps(base),
+                                     *args], env=env)
+            while True:
+                try:
+                    return proc.wait()
+                except KeyboardInterrupt:
+                    continue  # The foreground Codex TUI receives Ctrl-C directly.
+        finally:
+            httpd.shutdown()
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except KeyboardInterrupt:
+        sys.exit(130)
+    except (OSError, RuntimeError) as error:
+        sys.exit(str(error))

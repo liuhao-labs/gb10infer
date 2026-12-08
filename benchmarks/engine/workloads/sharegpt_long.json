@@ -1,0 +1,71 @@
+{
+  "selection": {
+    "target_input_tokens": [
+      4096,
+      8192,
+      16384,
+      32768,
+      65536
+    ],
+    "eligible_distinct_prompts": 39622,
+    "algorithm": "Use the same eligible opening segments and chat template as the daily ShareGPT suite. Sort eligible records by conversation ID and deduplicate exact first-user prompt text. For each target choose the complete prompt with the nearest rendered token length, breaking ties by conversation ID."
+  },
+  "tokenization": {
+    "model": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "chat": "First user turn only; Qwen chat template with add_generation_prompt=True, enable_thinking=False and no added system message; encode with add_special_tokens=False."
+  },
+  "sources": {
+    "sharegpt": {
+      "repository": "anon8231489123/ShareGPT_Vicuna_unfiltered",
+      "revision": "192ab2185289094fc556ec8ce5ce1e8e587154ca",
+      "path": "ShareGPT_V3_unfiltered_cleaned_split.json",
+      "url": "https://huggingface.co/datasets/anon8231489123/ShareGPT_Vicuna_unfiltered/resolve/192ab2185289094fc556ec8ce5ce1e8e587154ca/ShareGPT_V3_unfiltered_cleaned_split.json",
+      "file_sha256": "35f0e213ce091ed9b9af2a1f0755e9d39f9ccec34ab281cd4ca60d70f6479ba4",
+      "size_bytes": 672837942,
+      "format": "chat"
+    }
+  },
+  "tasks": [
+    {
+      "source": "sharegpt",
+      "workload": "sharegpt-long",
+      "id": "qeCKzvH_0",
+      "input_sha256": "9eb0e6b379656c953997e436d462ca883efe234029ddd7571585ef579394e4fd",
+      "input_tokens": 4100,
+      "input_ids_sha256": "4ee96b4cd5dae90413a9399be1935244452ac3a708b60759672a5eb07abac0ca"
+    },
+    {
+      "source": "sharegpt",
+      "workload": "sharegpt-long",
+      "id": "GZP0zo9_0",
+      "input_sha256": "9f9c2dab67f273b59e8a9032611e72cf9ce953097ea7f3c84e42e028e596d516",
+      "input_tokens": 8243,
+      "input_ids_sha256": "4b645a288c6c429e138e9456bf7c5700fd0b50efc5861235e8496c501b983983"
+    },
+    {
+      "source": "sharegpt",
+      "workload": "sharegpt-long",
+      "id": "B80Ge96_0",
+      "input_sha256": "41dba3985deb382c7913edbb3c6a06602c63b0d8cbd9d2f7d54efe63c4e9ecf1",
+      "input_tokens": 17027,
+      "input_ids_sha256": "7095d8a1f39b517f034e3da607577f72b04f4aeb09b581478771e572929d11a1"
+    },
+    {
+      "source": "sharegpt",
+      "workload": "sharegpt-long",
+      "id": "ccnP4d1_0",
+      "input_sha256": "5df891d4da7a91da702057fd5fdbce58d594cbdebbfd0be5d7104df0059f15d1",
+      "input_tokens": 31539,
+      "input_ids_sha256": "4229dbaac254975a2e320a3026f2861101acef9aad94d43c636ffc933ccadbf4"
+    },
+    {
+      "source": "sharegpt",
+      "workload": "sharegpt-long",
+      "id": "kuqaRcr_0",
+      "input_sha256": "2b24b089d63ebb0c121d9fca97e00148764e463f0f1961e9af2b1250c6dbbf38",
+      "input_tokens": 60012,
+      "input_ids_sha256": "512e2fb6f34f89a8f5cb518834b2e543c445c251ccea6aef0bd46b44f7ad66c3"
+    }
+  ]
+}

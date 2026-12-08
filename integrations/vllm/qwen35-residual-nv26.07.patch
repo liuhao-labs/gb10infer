@@ -1,0 +1,58 @@
+--- a/vllm/model_executor/models/qwen3_5.py
++++ b/vllm/model_executor/models/qwen3_5.py
+@@ -25,6 +25,7 @@
+ """Inference-only Qwen3.5 Series compatible with HuggingFace weights."""
+ 
+ import typing
++import os
+ from collections.abc import Callable, Iterable
+ 
+ import torch
+@@ -121,6 +122,22 @@
+         return self.ctx.get_hf_config(Qwen3_5MoeConfig)
+ 
+ 
++class GB10ResidualRMSNorm(Qwen3_5RMSNorm):
++    """Functional BF16 residual output and zero-centered normalization for Qwen3.5-9B."""
++
++    use_gb10_residual_norm = True
++
++    def forward(self, x: torch.Tensor, residual: torch.Tensor | None = None):
++        if (
++            self.use_gb10_residual_norm
++            and residual is not None
++            and x.ndim == 2
++            and x.dtype == residual.dtype == self.weight.dtype == torch.bfloat16
++        ):
++            return torch.ops.gb10infer.residual_rmsnorm(x, residual, self.weight)
++        return super().forward(x, residual)
++
++
+ class Qwen3_5DecoderLayer(Qwen3NextDecoderLayer):
+     def __init__(
+         self,
+@@ -174,10 +191,22 @@
+         else:
+             raise ValueError(f"Invalid model_type {config.model_type}")
+ 
+-        self.input_layernorm = Qwen3_5RMSNorm(
++        norm_type = Qwen3_5RMSNorm
++        library = os.environ.get("GB10_RESIDUAL_LIBRARY")
++        if (
++            library and config.model_type == "qwen3_5_text"
++            and config.hidden_size == 4096 and config.num_attention_heads == 16
++            and config.num_key_value_heads == 4 and config.rms_norm_eps == 1e-6
++            and model_config.dtype == torch.bfloat16 and quant_config is None
++            and torch.cuda.is_available() and torch.cuda.get_device_capability() == (12, 1)
++        ):
++            if not hasattr(torch.ops.gb10infer, "residual_rmsnorm"):
++                torch.ops.load_library(library)
++            norm_type = GB10ResidualRMSNorm
++        self.input_layernorm = norm_type(
+             config.hidden_size, eps=config.rms_norm_eps
+         )
+-        self.post_attention_layernorm = Qwen3_5RMSNorm(
++        self.post_attention_layernorm = norm_type(
+             config.hidden_size, eps=config.rms_norm_eps
+         )
+ 

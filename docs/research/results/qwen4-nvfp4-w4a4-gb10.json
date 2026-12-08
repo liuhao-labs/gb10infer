@@ -1,0 +1,218 @@
+{
+  "model": "Qwen4-35B-A3B",
+  "hardware": "NVIDIA GB10 (SM121)",
+  "checkpoint": "ProCreations/Qwen4-35B-A3B-NVFP4",
+  "revision": "2cc86abf4629bb72640a0c65f4575c8dd05a0609",
+  "previous_checkpoint": "Tech2wild/Qwen4-35B-A3B-W4A16-FP8PLE",
+  "previous_revision": "ee8dacf40c7a45f43a4ede1843499e99cbfb09b1",
+  "workload": {
+    "sharegpt_ids": [
+      "sharegpt/VqY6nTB_0",
+      "sharegpt/RZIDcBY_0",
+      "sharegpt/i0nDinx_0",
+      "sharegpt/dnAApGX_0",
+      "sharegpt/7at1ool_0",
+      "sharegpt/YiKuJHN_0",
+      "sharegpt/3nREEKO_0",
+      "sharegpt/A9EFO84_0"
+    ],
+    "prompt_tokens": 1124,
+    "output_per_prompt": 256,
+    "mtp": 4,
+    "max_model_len": 47648,
+    "chunk": 256,
+    "token_budget": 512,
+    "kv_pages": 2978,
+    "max_seqs": 8,
+    "temperature": 0,
+    "ignore_eos": true,
+    "stream": true
+  },
+  "w4a16": {
+    "1": {
+      "output_tokens": 4096,
+      "wall_seconds": 67.75964579801075,
+      "output_tps": 60.44895825178956,
+      "rates": [
+        59.92521889783792,
+        60.98193316394561
+      ],
+      "median_ttft_ms": 76.58560760319233,
+      "accepted": 2362,
+      "verified": 6780
+    },
+    "8": {
+      "output_tokens": 4096,
+      "wall_seconds": 20.043133643921465,
+      "output_tps": 204.3592620180031,
+      "rates": [
+        207.07622606876694,
+        201.71267102032965
+      ],
+      "median_ttft_ms": 353.28458645381033,
+      "accepted": 2358,
+      "verified": 6820
+    }
+  },
+  "w4a4": {
+    "1": {
+      "output_tokens": 4096,
+      "wall_seconds": 77.06462930585258,
+      "output_tps": 53.150194024081735,
+      "rates": [
+        52.718722676219876,
+        53.58878632473022
+      ],
+      "median_ttft_ms": 81.5939074382186,
+      "accepted": 2312,
+      "verified": 6996
+    },
+    "8": {
+      "output_tokens": 4096,
+      "wall_seconds": 21.953319773077965,
+      "output_tps": 186.57770407111965,
+      "rates": [
+        191.72689290078262,
+        181.69786381209542
+      ],
+      "median_ttft_ms": 301.92510853521526,
+      "accepted": 2341,
+      "verified": 6907
+    }
+  },
+  "change_pct": {
+    "1": -12.074259737125825,
+    "8": -8.70112652164352
+  },
+  "vllm_nvfp4": {
+    "1": {
+      "output_tokens": 4096,
+      "wall_seconds": 102.69994011498056,
+      "output_tps": 39.88317807599702,
+      "rates": [
+        40.21587837013876,
+        39.55593738065595
+      ],
+      "median_ttft_ms": 136.7060779593885,
+      "accepted": 2415.0,
+      "verified": 6712.0
+    },
+    "8": {
+      "output_tokens": 4096,
+      "wall_seconds": 27.851229488151148,
+      "output_tps": 147.06711607624277,
+      "rates": [
+        141.8124642844396,
+        152.72615872564825
+      ],
+      "median_ttft_ms": 378.36102303117514,
+      "accepted": 2380.0,
+      "verified": 6848.0
+    }
+  },
+  "vs_vllm_pct": {
+    "1": 33.26469100031231,
+    "8": 26.865684898855125
+  },
+  "math": {
+    "base": {
+      "questions": 8,
+      "correct": 8,
+      "length_limited": 0,
+      "ids": [
+        402,
+        459,
+        405,
+        417,
+        422,
+        445,
+        449,
+        440
+      ]
+    },
+    "new": {
+      "questions": 8,
+      "correct": 8,
+      "length_limited": 0,
+      "ids": [
+        402,
+        459,
+        405,
+        417,
+        422,
+        445,
+        449,
+        440
+      ]
+    }
+  },
+  "teacher_forced": {
+    "prompt": {
+      "same": 882,
+      "total": 1124
+    },
+    "continuation": {
+      "same": 290,
+      "total": 320
+    }
+  },
+  "mtp_score_check": {
+    "prompts": 2,
+    "tokens_per_prompt": 32,
+    "same": 0,
+    "first_difference_one_based": [
+      11,
+      15
+    ],
+    "grouped_only_reproduces_difference": true,
+    "one_vs_five_row_logits_cosine": [
+      0.9918853044509888,
+      0.9976727962493896
+    ]
+  },
+  "cuda_instruction": {
+    "gpu": "NVIDIA GB10",
+    "capability": [
+      12,
+      1
+    ],
+    "ptx": [
+      "mma.sync.aligned.kind::mxf4nvf4.block_scale.scale_vec::4X.m16n8k64.row.col.f32.e2m1.e2m1.f32.ue4m3"
+    ],
+    "instructions_per_warp": 4
+  },
+  "memory": {
+    "offline_allocated_gib": 24.68218755722046,
+    "offline_peak_reserved_gib": 25.052734375
+  },
+  "service": {
+    "model": "ProCreations/Qwen4-35B-A3B-NVFP4",
+    "url": "http://127.0.0.1:18240/v1",
+    "health": {
+      "status": "ok"
+    },
+    "startup_including_warmup_seconds": 107.3867434670683
+  },
+  "expert_reference": [
+    {
+      "rows": 1,
+      "relative_l2": 0.0,
+      "cosine": 0.9999998807907104
+    },
+    {
+      "rows": 5,
+      "relative_l2": 0.00011543041182449088,
+      "cosine": 1.0000001192092896
+    },
+    {
+      "rows": 40,
+      "relative_l2": 3.056581408600323e-05,
+      "cosine": 1.0000001192092896
+    },
+    {
+      "rows": 256,
+      "relative_l2": 2.4829483663779683e-05,
+      "cosine": 1.0
+    }
+  ]
+}

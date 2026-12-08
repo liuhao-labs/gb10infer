@@ -1,0 +1,240 @@
+{
+  "model": "ee8dacf40c7a45f43a4ede1843499e99cbfb09b1",
+  "code_revision": "11aaf4b223fbfa9a40586b01da7a81bb1f62f7d0",
+  "hardware": {
+    "gpu": "NVIDIA GB10",
+    "source": "https://docs.nvidia.com/dgx/dgx-spark/hardware.html",
+    "sms": 48,
+    "cuda_cores": 6144,
+    "bf16_flops_per_sm_cycle": 1024,
+    "max_sm_mhz": 3003.0,
+    "ncu_kernel_clock_ghz": 2.5623651831300003,
+    "ncu_kernel_ops": 154618822656,
+    "busy_median_sm_mhz": 2496.0,
+    "max_clock_bf16_flop_s": 147603456000000.0,
+    "max_clock_fp32_fma_flop_s": 36900864000000.0,
+    "mma_median_flop_s": 118823209972086.36,
+    "mma_best_flop_s": 120242121242081.06,
+    "mma_samples_flop_s": [
+      118822484215724.72,
+      118806470370318.22,
+      120242121242081.06,
+      119574394936365.02,
+      118800536414783.6,
+      118815249489742.0,
+      118823209972086.36,
+      118824124551870.11,
+      119875042598071.5
+    ]
+  },
+  "output_hashes_and_round_counts_match_bandwidth": true,
+  "bandwidth_gb_s": 273,
+  "concurrency": {
+    "1": {
+      "full": {
+        "rounds": 869,
+        "counts": {
+          "output_tokens": 2048,
+          "target_rows": 5373,
+          "target_head_rows": 4257,
+          "draft_head_rows": 3390,
+          "draft_rerank_dots": 2908620,
+          "gdn_replay_rows": 2028,
+          "prefill_rows": 1124,
+          "draft_rows": 5679,
+          "singleton_target": 5,
+          "singleton_target_head": 13,
+          "singleton_draft": 2716,
+          "singleton_proposal": 3390,
+          "target_pairs_flash": 172506,
+          "draft_pairs_flash": 225766,
+          "draft_pairs_short": 1163950,
+          "target_pairs_short": 1143148
+        },
+        "gemm_flops": {
+          "target_body": 19226901381120,
+          "target_experts": 10817277788160,
+          "target_lm_head_and_mix": 4365584695296,
+          "draft_body": 685576876032,
+          "draft_experts": 285833428992,
+          "draft_mix_and_prefix": 483435479040
+        },
+        "explicit_duplicate_row_flops": {
+          "target": 16423321600,
+          "target_lm_head_and_mix": 13331595264,
+          "draft": 216798855168,
+          "draft_mix": 28437381120
+        },
+        "useful_gemm_gflops_per_output": 17.51201643,
+        "flash_attention_flops": 31962333184,
+        "fp32_vector_flops_estimate": {
+          "short_attention_qk_and_pv": 206363525120,
+          "gdn_state_approx": 687262924800,
+          "sparse_draft_rerank": 11913707520
+        },
+        "gemm_gflops_per_output": 17.646289454,
+        "major_gflops_per_output": 18.104054342,
+        "max_clock_gemm_only_tps": 8364.560514819264,
+        "max_clock_major_compute_tps": 7596.471234388021,
+        "major_compute_tps_at_measured_mma": 6132.848861031471,
+        "gemm_only_tps_at_measured_mma": 6733.608800979513,
+        "gemm_flop_per_weight_byte": 6.013707354903249,
+        "previous_weight_only_tps": 93.03610893203629,
+        "previous_engine_tps": 58.221187222430224
+      },
+      "steady": {
+        "rounds": 192,
+        "counts": {
+          "output_tokens": 461,
+          "target_rows": 960,
+          "target_head_rows": 960,
+          "draft_head_rows": 768,
+          "draft_rerank_dots": 658944,
+          "gdn_replay_rows": 462,
+          "prefill_rows": 0,
+          "draft_rows": 1037,
+          "singleton_target": 0,
+          "singleton_target_head": 0,
+          "singleton_draft": 625,
+          "singleton_proposal": 768,
+          "target_pairs_short": 225805,
+          "draft_pairs_short": 231973,
+          "draft_pairs_flash": 11945
+        },
+        "gemm_flops": {
+          "target_body": 3435292262400,
+          "target_experts": 1932735283200,
+          "target_lm_head_and_mix": 984487034880,
+          "draft_body": 125188100096,
+          "draft_experts": 52193918976,
+          "draft_mix_and_prefix": 109521666048
+        },
+        "explicit_duplicate_row_flops": {
+          "target": 0,
+          "target_lm_head_and_mix": 0,
+          "draft": 49889280000,
+          "draft_mix": 6442450944
+        },
+        "useful_gemm_gflops_per_output": 14.402208819088937,
+        "flash_attention_flops": 195706880,
+        "fp32_vector_flops_estimate": {
+          "short_attention_qk_and_pv": 40796536832,
+          "gdn_state_approx": 127496355840,
+          "sparse_draft_rerank": 2699034624
+        },
+        "gemm_gflops_per_output": 14.52440346321909,
+        "major_gflops_per_output": 14.895743233665943,
+        "max_clock_gemm_only_tps": 10162.445319959887,
+        "max_clock_major_compute_tps": 9220.324062305413,
+        "major_compute_tps_at_measured_mma": 7444.220821668172,
+        "gemm_only_tps_at_measured_mma": 8180.935642072228,
+        "gemm_flop_per_weight_byte": 5.070737458283854,
+        "previous_weight_only_tps": 95.30934124882008,
+        "previous_engine_tps": 60.55644275252356
+      }
+    },
+    "8": {
+      "full": {
+        "rounds": 135,
+        "counts": {
+          "output_tokens": 2048,
+          "target_rows": 5550,
+          "target_head_rows": 4434,
+          "draft_head_rows": 3534,
+          "draft_rerank_dots": 3032172,
+          "gdn_replay_rows": 2021,
+          "prefill_rows": 1124,
+          "draft_rows": 5784,
+          "singleton_target": 0,
+          "singleton_target_head": 0,
+          "singleton_draft": 48,
+          "singleton_proposal": 57,
+          "target_pairs_flash": 177086,
+          "draft_pairs_flash": 269506,
+          "draft_pairs_short": 1140202,
+          "target_pairs_short": 1172035
+        },
+        "gemm_flops": {
+          "target_body": 19860283392000,
+          "target_experts": 11173625856000,
+          "target_lm_head_and_mix": 4547099492352,
+          "draft_body": 698252623872,
+          "draft_experts": 291118252032,
+          "draft_mix_and_prefix": 503970791424
+        },
+        "explicit_duplicate_row_flops": {
+          "target": 0,
+          "target_lm_head_and_mix": 0,
+          "draft": 3831496704,
+          "draft_mix": 478150656
+        },
+        "useful_gemm_gflops_per_output": 18.10271016,
+        "flash_attention_flops": 33429356544,
+        "fp32_vector_flops_estimate": {
+          "short_attention_qk_and_pv": 210707283968,
+          "gdn_state_approx": 706420408320,
+          "sparse_draft_rerank": 12419776512
+        },
+        "gemm_gflops_per_output": 18.10481448,
+        "major_gflops_per_output": 18.575018008,
+        "max_clock_gemm_only_tps": 8152.718502752645,
+        "max_clock_major_compute_tps": 7403.62013604561,
+        "major_compute_tps_at_measured_mma": 5977.162397501754,
+        "gemm_only_tps_at_measured_mma": 6563.072496729961,
+        "gemm_flop_per_weight_byte": 21.271613044171218,
+        "previous_weight_only_tps": 320.7517186919411,
+        "previous_engine_tps": 185.90955594564642
+      },
+      "steady": {
+        "rounds": 24,
+        "counts": {
+          "output_tokens": 441,
+          "target_rows": 960,
+          "target_head_rows": 960,
+          "draft_head_rows": 768,
+          "draft_rerank_dots": 658944,
+          "gdn_replay_rows": 443,
+          "prefill_rows": 0,
+          "draft_rows": 1017,
+          "singleton_target": 0,
+          "singleton_target_head": 0,
+          "singleton_draft": 0,
+          "singleton_proposal": 0,
+          "target_pairs_short": 235985,
+          "draft_pairs_short": 230923,
+          "draft_pairs_flash": 19418
+        },
+        "gemm_flops": {
+          "target_body": 3435292262400,
+          "target_experts": 1932735283200,
+          "target_lm_head_and_mix": 984487034880,
+          "draft_body": 122773671936,
+          "draft_experts": 51187286016,
+          "draft_mix_and_prefix": 109521666048
+        },
+        "explicit_duplicate_row_flops": {
+          "target": 0,
+          "target_lm_head_and_mix": 0,
+          "draft": 0,
+          "draft_mix": 0
+        },
+        "useful_gemm_gflops_per_output": 15.047612708571428,
+        "flash_attention_flops": 318144512,
+        "fp32_vector_flops_estimate": {
+          "short_attention_qk_and_pv": 42447224832,
+          "gdn_state_approx": 126599823360,
+          "sparse_draft_rerank": 2699034624
+        },
+        "gemm_gflops_per_output": 15.047612708571428,
+        "major_gflops_per_output": 15.437781024507936,
+        "max_clock_gemm_only_tps": 9809.09456261604,
+        "max_clock_major_compute_tps": 8888.496570950725,
+        "major_compute_tps_at_measured_mma": 7176.5685250125625,
+        "gemm_only_tps_at_measured_mma": 7896.482470232785,
+        "gemm_flop_per_weight_byte": 19.920401379672164,
+        "previous_weight_only_tps": 361.40414310056974,
+        "previous_engine_tps": 212.40877476771902
+      }
+    }
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "engine_base_commit": "8a38b81bf4b2c2da6500b8dde6c30b5615cf7590",
+  "engine_candidate_commit": "fcc500e5abad8d9978eeb6c8bc71e50865839a1c",
+  "model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "mtp": 4,
+  "kv_pages": 512,
+  "max_model_len": 262144,
+  "baseline": {
+    "c1": {
+      "tokens": 4096,
+      "seconds": 66.79595168191008,
+      "output_tps": 61.32108154556458,
+      "individual_tps": [
+        61.258912521474016,
+        61.383376883159286
+      ],
+      "accepted": 2664,
+      "verified": 5614,
+      "acceptance_pct": 47.452796579978624,
+      "per_request_tps": {
+        "sharegpt/VqY6nTB_0": 60.24170278629308,
+        "sharegpt/RZIDcBY_0": 80.7938787465591,
+        "sharegpt/i0nDinx_0": 63.448074794169,
+        "sharegpt/dnAApGX_0": 67.96647655640234,
+        "sharegpt/7at1ool_0": 57.29051781910493,
+        "sharegpt/YiKuJHN_0": 64.3362779157821,
+        "sharegpt/3nREEKO_0": 52.10624689428668,
+        "sharegpt/A9EFO84_0": 54.71258258852746
+      },
+      "output_per_verify_step": 2.8813559322033897
+    },
+    "c8": {
+      "tokens": 4096,
+      "seconds": 12.348390835919417,
+      "output_tps": 331.7031388482956,
+      "individual_tps": [
+        329.37208071401926,
+        334.06742726042836
+      ],
+      "accepted": 2688,
+      "verified": 5521,
+      "acceptance_pct": 48.68683209563485,
+      "per_request_tps": {
+        "sharegpt/VqY6nTB_0": 45.50446742617234,
+        "sharegpt/RZIDcBY_0": 57.7874403298344,
+        "sharegpt/i0nDinx_0": 46.13522105302901,
+        "sharegpt/dnAApGX_0": 51.2782445247914,
+        "sharegpt/7at1ool_0": 44.92670580338278,
+        "sharegpt/YiKuJHN_0": 48.20693051340794,
+        "sharegpt/3nREEKO_0": 42.41508632910478,
+        "sharegpt/A9EFO84_0": 43.8296763432309
+      }
+    },
+    "prefill_4100": {
+      "individual_s": [
+        1.5119686340913177,
+        1.5200679139234126,
+        1.5095750179607421,
+        1.5219066030113026
+      ],
+      "mean_s": 1.5158795422466937,
+      "median_s": 1.516018274007365,
+      "input_tps": 2704.7003971854956
+    },
+    "GDN_24_layers_ms": {
+      "5": 10.27140188217163,
+      "40": 11.492722034454346,
+      "256": 13.35590410232544,
+      "512": 15.41732406616211
+    },
+    "in_engine_ms_per_verify_round": {
+      "target_forward": 32.88995619614919,
+      "logits": 8.408480286598206,
+      "draft_forward": 2.5976130068302155,
+      "propose": 1.562478668987751,
+      "wall": 47.08360621875
+    },
+    "load_allocated_bytes": [
+      12064934912,
+      12064934912
+    ],
+    "rejected_timed_windows": 0
+  },
+  "candidate": {
+    "c1": {
+      "tokens": 4096,
+      "seconds": 56.155639998964034,
+      "output_tps": 72.94013566714872,
+      "individual_tps": [
+        72.82268409249106,
+        73.05796671579778
+      ],
+      "accepted": 2656,
+      "verified": 5642,
+      "acceptance_pct": 47.07550514002127,
+      "per_request_tps": {
+        "sharegpt/VqY6nTB_0": 73.67232608928161,
+        "sharegpt/RZIDcBY_0": 101.16265066501104,
+        "sharegpt/i0nDinx_0": 75.23585440371963,
+        "sharegpt/dnAApGX_0": 75.81219542572524,
+        "sharegpt/7at1ool_0": 76.26158070552088,
+        "sharegpt/YiKuJHN_0": 66.49305297592605,
+        "sharegpt/3nREEKO_0": 64.82776446906108,
+        "sharegpt/A9EFO84_0": 63.621431756321044
+      },
+      "output_per_verify_step": 2.865168539325843
+    },
+    "c8": {
+      "tokens": 4096,
+      "seconds": 10.940422361949459,
+      "output_tps": 374.3913959159196,
+      "individual_tps": [
+        381.64512293433876,
+        367.40826139559675
+      ],
+      "accepted": 2678,
+      "verified": 5545,
+      "acceptance_pct": 48.29576194770063,
+      "per_request_tps": {
+        "sharegpt/VqY6nTB_0": 53.79300609686875,
+        "sharegpt/RZIDcBY_0": 69.98512819872865,
+        "sharegpt/i0nDinx_0": 56.18435425451159,
+        "sharegpt/dnAApGX_0": 56.71736873479598,
+        "sharegpt/7at1ool_0": 55.92084074207097,
+        "sharegpt/YiKuJHN_0": 48.32259781752196,
+        "sharegpt/3nREEKO_0": 49.39908720109268,
+        "sharegpt/A9EFO84_0": 49.75745533490102
+      }
+    },
+    "prefill_4100": {
+      "individual_s": [
+        1.4839613559888676,
+        1.4728349959477782,
+        1.4776027720654383,
+        1.4788874050136656
+      ],
+      "mean_s": 1.4783216322539374,
+      "median_s": 1.478245088539552,
+      "input_tps": 2773.4154128211567
+    },
+    "GDN_24_layers_ms": {
+      "5": 3.111724019050598,
+      "40": 3.415160059928894,
+      "256": 12.514907836914062,
+      "512": 23.58250141143799
+    },
+    "in_engine_ms_per_verify_round": {
+      "target_forward": 25.50478724638621,
+      "logits": 8.462628344694773,
+      "draft_forward": 2.545751668512821,
+      "propose": 1.5527120005960267,
+      "wall": 39.681283479166666
+    },
+    "load_allocated_bytes": [
+      10321603584
+    ],
+    "rejected_timed_windows": 0
+  },
+  "change": {
+    "c1_throughput_pct": 18.947894963252754,
+    "c8_throughput_pct": 12.869416073613781,
+    "long_input_tps_pct": 2.540577718225867,
+    "prefill_time_pct": -2.4776315628015855,
+    "gdn_5row_time_pct": -69.70497255635857,
+    "gib_saved_at_load": 1.6236038208007812,
+    "equal_c1_response_hashes": 0
+  },
+  "teacher_forcing": {
+    "baseline_vs_bf16": {
+      "positions": 469,
+      "target_top1_matches": 441,
+      "bitwise_equal_logit_rows": 0,
+      "draft_top1_matches": 397,
+      "mean_kl": 0.03375517585691391,
+      "mean_cosine": 0.9913925921230682,
+      "min_cosine": 0.851874828338623,
+      "mean_next_token_nll": 1.4314875695102076,
+      "reference_nll": 1.4099910014447525
+    },
+    "candidate_vs_bf16": {
+      "positions": 469,
+      "target_top1_matches": 445,
+      "bitwise_equal_logit_rows": 0,
+      "draft_top1_matches": 389,
+      "mean_kl": 0.028058167329416954,
+      "mean_cosine": 0.9900616947521788,
+      "min_cosine": 0.8731862306594849,
+      "mean_next_token_nll": 1.4232400801563876,
+      "reference_nll": 1.4099910014447525
+    },
+    "candidate_vs_previous_top1_matches": 436,
+    "candidate_vs_previous_draft_matches": 437
+  },
+  "scored_math": {
+    "questions": 8,
+    "baseline_correct": 8,
+    "candidate_correct": 8
+  }
+}

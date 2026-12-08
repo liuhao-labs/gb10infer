@@ -1,0 +1,25 @@
+model = "Qwen/Qwen3.5-9B"
+model_provider = "gb10infer"
+cli_auth_credentials_store = "file"
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+web_search = "disabled"
+check_for_update_on_startup = false
+
+[model_providers.gb10infer]
+name = "GB10 · gb10infer"
+wire_api = "responses"
+requires_openai_auth = false
+supports_websockets = false
+request_max_retries = 0
+stream_max_retries = 0
+stream_idle_timeout_ms = 600000
+
+[features]
+apps = false
+plugins = false
+goals = false
+enable_request_compression = false
+
+[agents]
+enabled = false

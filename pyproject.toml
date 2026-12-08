@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gb10infer"
+version = "0.1.0"
+requires-python = ">=3.10"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "Hao Liu"}]
+description = "High-performance single- and dual-node inference engine for NVIDIA DGX Spark (GB10, SM121), optimized for Qwen4-35B-A3B and Qwen3.5-9B"
+dependencies = [
+    "torch",
+    "triton",
+    "flashinfer-python>=0.6.14",
+    "safetensors",
+    "transformers>=4.57",
+    "tokenizers>=0.22",
+]
+
+[project.urls]
+Homepage = "https://github.com/liuhao-labs/gb10infer"
+Repository = "https://github.com/liuhao-labs/gb10infer"
+
+[project.optional-dependencies]
+qwen4 = ["tiktoken", "numpy"]
+
+[project.scripts]
+gb10infer = "gb10infer.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gb10infer = ["backends/gb10/*.cpp", "backends/gb10/*.cu", "backends/gb10/*.cuh"]
